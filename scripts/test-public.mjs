@@ -40,20 +40,21 @@ ok(index.includes('id="visit"') && index.includes("Как проходит пр�
 ok(index.includes('id="faq"') && index.includes("С какого возраста нужно проверять зрение ребёнку?") && index.includes("Нужно ли приносить старые выписки и очки?"), "faq section");
 ok(!index.includes("Направления работы") && !index.includes("Публикации и репортажи"), "no uneven section kickers");
 ok(index.includes('class="wrap about-wrap"') && !index.includes("prose about-wrap"), "about heading uses section typography");
-ok(index.includes("2024 — настоящее время") && !index.includes(">Настоящее время<") && index.indexOf("1988–1993") < index.indexOf(">1993<"), "timeline chronological");
+ok(index.includes(">Настоящее время<") && index.includes('aria-label="Образование и квалификация"') && index.includes('aria-label="Опыт работы"') && index.indexOf("1988–1993") < index.indexOf(">1993<"), "timeline columns and work chronology");
 ok(index.includes("https://bash.news/bst/respublika-live/136775-radii-xabirov-respublika-live-g-blagoveshhensk-den-goroda-2026-g"), "respublika live link");
 ok(css.includes("padding-bottom: calc(5.5rem + env(safe-area-inset-bottom))"), "mobile footer clears dock");
 ok(css.includes(".contacts-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);"), "desktop contacts two-column map layout");
 ok(css.includes("grid-template-rows: repeat(4, minmax(4.25rem, 1fr))"), "four contact cards stretch with the map");
 ok(css.includes("pointer-events: none") && js.includes("data-map-guard") && js.includes("setMapActive"), "map guard locks iframe until click");
-ok(index.indexOf("carousel-1.jpg") < index.indexOf("carousel-2.jpg") && index.indexOf("carousel-2.jpg") < index.indexOf("carousel-3.jpg") && index.indexOf("carousel-3.jpg") < index.indexOf("carousel-4.jpg") && index.indexOf("carousel-4.jpg") < index.indexOf("carousel-5.jpg"), "new portrait photo is first carousel slide");
+ok(index.indexOf("carousel-1-square.jpg") < index.indexOf("carousel-2-square.jpg") && index.indexOf("carousel-2-square.jpg") < index.indexOf("carousel-3-square.jpg") && index.indexOf("carousel-3-square.jpg") < index.indexOf("carousel-4-square.jpg") && index.indexOf("carousel-4-square.jpg") < index.indexOf("carousel-5-square.jpg"), "new portrait photo is first carousel slide");
 ok(css.includes("#documents, #documents .wrap, .doc-track { background: transparent; }"), "documents track uses transparent background");
-ok(css.includes(".doc-track { display: flex; gap: 0.75rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.2rem 1rem 0.2rem; scrollbar-width: none; }") && css.includes(".doc-track::-webkit-scrollbar { display: none; height: 0; }"), "mobile documents scroller is full-bleed without a scrollbar");
-ok(css.includes("cursor: pointer; box-shadow: none; }") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; }") && css.includes("min-height: 8.4rem; box-shadow: var(--shadow); }"), "mobile document cards drop clipped shadows and desktop grid restores them");
+ok(css.includes(".doc-track { display: flex; gap: 0.8rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.2rem 1rem 0.2rem; scrollbar-width: none; }") && css.includes(".doc-track::-webkit-scrollbar { display: none; height: 0; }"), "mobile documents scroller is full-bleed without a scrollbar");
+ok(css.includes(".media-list { display: grid; gap: 0.8rem; align-items: stretch; }") && css.includes(".media-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }") && css.includes(".doc-track { display: flex; gap: 0.8rem;") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }"), "documents card gap matches media cards on mobile and desktop");
+ok(css.includes("cursor: pointer; box-shadow: none; }") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }") && css.includes("min-height: 8.4rem; box-shadow: var(--shadow); }"), "mobile document cards drop clipped shadows and desktop grid restores them");
 ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#F48324") && css.includes("#DE610E"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
-ok(index.includes(data.documents.caption) && css.includes(".doc-caption { margin: 0.65rem 0 1rem;") && css.includes(".doc-caption { margin-top: 1.25rem; }"), "documents caption with compact mobile space under the cards");
+ok(index.includes(`<h2>${data.documents.title}</h2>`) && index.includes(`<p class="lede">${data.documents.caption}</p>`) && index.indexOf(`<h2>${data.documents.title}</h2>`) < index.indexOf(`<p class="lede">${data.documents.caption}</p>`) && index.indexOf(`<p class="lede">${data.documents.caption}</p>`) < index.indexOf('class="doc-track"') && !index.includes("doc-caption") && !css.includes("doc-caption"), "documents caption sits under the heading as a lede");
 ok(index.includes(data.footer.copy), "footer copy");
 ok(index.includes("/privacy.html"), "privacy link");
 ok(!index.includes("<form"), "no forms");
@@ -73,21 +74,22 @@ ok(!/Kanski|Kansky|Taylor|Hoyt|Shinder|Wills|Loskutov|Davies|Кански|Тей
 const bookFiles = (await readdir(new URL("assets/img/books/", root))).filter((name) => !name.startsWith("."));
 ok(bookFiles.length === 12, "twelve local book covers");
 ok(index.includes("data-carousel"), "hero carousel");
-ok(index.includes("carousel-1.jpg") && index.includes("carousel-5.jpg"), "carousel images");
-ok(index.includes("carousel-1-480.webp 480w") && index.includes("carousel-5.webp 960w") && index.includes('sizes="calc(100vw - 2rem)"'), "carousel mobile responsive srcset");
-ok(index.includes('media="(min-width: 900px)"') && index.includes("carousel-1-square.webp 960w") && index.includes("carousel-5-square-480.jpg 480w") && index.includes('sizes="960px"'), "carousel desktop square srcset");
-ok(css.includes(".hero-slide img { aspect-ratio: 1 / 1; }"), "desktop hero carousel is square");
+ok(index.includes("carousel-1-square.jpg") && index.includes("carousel-5-square.jpg"), "carousel images");
+ok(index.includes("carousel-1-square-480.webp 480w") && index.includes("carousel-5-square.webp 960w") && index.includes('sizes="(min-width: 900px) 960px, calc(100vw - 2rem)"'), "carousel square responsive srcset");
+ok(!index.includes('media="(min-width: 900px)"') && index.includes("carousel-1-square.webp 960w") && index.includes("carousel-5-square-480.jpg 480w"), "carousel serves square crops on mobile and desktop");
+ok(css.includes(".hero-slide img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; }") && !css.includes("aspect-ratio: 4 / 3"), "hero carousel is square on mobile and desktop");
+ok(index.includes('style="object-position: center"') && !index.includes("object-position: center 18%"), "wide desk slide stays centered in the square frame");
 ok(index.includes('href="/assets/img/carousel-1-full.jpg"') && index.includes('href="/assets/img/carousel-5-full.jpg"'), "fancybox opens uncropped full-res photos");
 ok(index.includes("Врач-офтальмолог Имамгаязова Лейла Аскатовна") && index.includes("Диагностика на авторефкератометре POTEC") && index.includes("Рабочий кабинет детского офтальмолога") && index.includes("Приём в детской поликлинике Благовещенской ЦРБ"), "updated carousel captions");
 ok(!index.includes("щелевой лампы") && !index.includes("таблицы Сивцева") && !index.includes("кабинет врача-офтальмолога 213"), "old gallery captions removed");
 const galleryFiles = (await readdir(new URL("assets/img/", root))).filter((name) => name.startsWith("carousel-"));
-ok(galleryFiles.length === 45, "five slides with mobile, desktop square, and full-res jpeg/webp assets");
+ok(galleryFiles.length === 45, "five slides with 4:3, square, and full-res jpeg/webp assets");
 ok(galleryFiles.every((name) => /^carousel-[1-5](?:-480|-full|-square|-square-480)?\.(?:jpg|webp)$/.test(name)), "only the five new gallery photos remain");
 for (const slide of data.person.carousel) {
   ok(index.includes(slide.alt), `carousel alt: ${slide.alt}`);
   ok(index.includes(slide.full), `carousel full: ${slide.full}`);
-  ok(index.includes(slide.desktopJpeg) && index.includes(slide.desktopWebp), `carousel desktop crop: ${slide.desktopJpeg}`);
-  for (const rel of [slide.jpeg, slide.webp, slide.full, slide.jpeg.replace(".jpg", "-480.jpg"), slide.webp.replace(".webp", "-480.webp"), slide.desktopJpeg, slide.desktopWebp, slide.desktopJpeg.replace(".jpg", "-480.jpg"), slide.desktopWebp.replace(".webp", "-480.webp")]) {
+  ok(index.includes(slide.jpeg) && index.includes(slide.webp), `carousel square crop: ${slide.jpeg}`);
+  for (const rel of [slide.jpeg, slide.webp, slide.full, slide.jpeg.replace(".jpg", "-480.jpg"), slide.webp.replace(".webp", "-480.webp")]) {
     ok(galleryFiles.includes(rel.split("/").pop()), `gallery file: ${rel}`);
   }
 }
@@ -107,8 +109,9 @@ ok(!index.includes("meta-warn") && !index.includes("meta-tip") && !css.includes(
 ok(!index.includes("legal-note"), "no legal-note warning");
 ok(index.includes('id="about"') && index.includes("Обо мне") && index.includes("about-lead") && index.includes("about-work"), "about section");
 ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку, чтобы открыть описание.") && index.includes(data.library.lede), "library section");
-ok(index.includes('class="path-single"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
-ok(!index.includes("exp-cols"), "no two-column experience list");
+ok(index.includes('class="path-cols"') && index.includes('class="path-col"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
+ok(css.includes(".path-cols { display: grid; gap: 1.6rem; }") && css.includes(".path-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }"), "experience timeline is one column on mobile and two columns on desktop");
+ok(!index.includes("exp-cols") && !index.includes("path-single") && !index.includes("в одной ленте") && !index.includes("Образование, квалификация и опыт работы.") && !index.includes("<h3>Образование и квалификация</h3>") && !index.includes("<h3>Опыт работы</h3>"), "experience section has no secondary headings or tautological lede");
 ok(index.includes('class="folds"') && index.includes('details class="fold study"') && index.includes("study-title") && index.includes("fold-icon"), "service accordions");
 ok(index.includes('data-fancybox="gallery"') && index.includes("/assets/vendor/fancybox/fancybox.css"), "fancybox gallery");
 ok(js.includes("Fancybox.bind"), "fancybox init");
@@ -122,10 +125,14 @@ for (const item of data.library.items) {
   ok(index.includes(item.cover), `cover: ${item.cover}`);
   ok(bookFiles.includes(item.cover.split("/").pop()), `cover file: ${item.cover}`);
 }
-for (const item of data.experience.timeline) {
-  ok(index.includes(item.year), `timeline year: ${item.year}`);
-  if (item.text) ok(index.includes(item.text), `timeline text: ${item.year}`);
-  for (const text of item.items || []) ok(index.includes(text), `timeline item: ${text.slice(0, 40)}`);
+ok(data.experience.columns.length === 2, "two experience columns");
+for (const column of data.experience.columns) {
+  ok(index.includes(`aria-label="${column.title}"`), `timeline column: ${column.title}`);
+  for (const item of column.timeline) {
+    ok(index.includes(item.year), `timeline year: ${item.year}`);
+    if (item.text) ok(index.includes(item.text), `timeline text: ${item.year}`);
+    for (const text of item.items || []) ok(index.includes(text), `timeline item: ${text.slice(0, 40)}`);
+  }
 }
 
 if (failures.length) {

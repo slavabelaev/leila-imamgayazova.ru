@@ -21,67 +21,47 @@
     "subtitle": "Более 30 лет в офтальмологии, высшая квалификационная категория, знак «Отличник здравоохранения Республики Башкортостан». Приём в детской поликлинике ГБУЗ РБ «Благовещенская ЦРБ» (г. Благовещенск).",
     "carousel": [
       {
-        "webp": "/assets/img/carousel-1.webp",
-        "jpeg": "/assets/img/carousel-1.jpg",
-        "webpSrcset": "/assets/img/carousel-1-480.webp 480w, /assets/img/carousel-1.webp 960w",
-        "jpegSrcset": "/assets/img/carousel-1-480.jpg 480w, /assets/img/carousel-1.jpg 960w",
+        "webp": "/assets/img/carousel-1-square.webp",
+        "jpeg": "/assets/img/carousel-1-square.jpg",
+        "webpSrcset": "/assets/img/carousel-1-square-480.webp 480w, /assets/img/carousel-1-square.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-1-square-480.jpg 480w, /assets/img/carousel-1-square.jpg 960w",
         "full": "/assets/img/carousel-1-full.jpg",
-        "desktopJpeg": "/assets/img/carousel-1-square.jpg",
-        "desktopWebp": "/assets/img/carousel-1-square.webp",
-        "desktopJpegSrcset": "/assets/img/carousel-1-square-480.jpg 480w, /assets/img/carousel-1-square.jpg 960w",
-        "desktopWebpSrcset": "/assets/img/carousel-1-square-480.webp 480w, /assets/img/carousel-1-square.webp 960w",
         "alt": "Врач-офтальмолог Имамгаязова Лейла Аскатовна",
         "position": "center top"
       },
       {
-        "webp": "/assets/img/carousel-2.webp",
-        "jpeg": "/assets/img/carousel-2.jpg",
-        "webpSrcset": "/assets/img/carousel-2-480.webp 480w, /assets/img/carousel-2.webp 960w",
-        "jpegSrcset": "/assets/img/carousel-2-480.jpg 480w, /assets/img/carousel-2.jpg 960w",
+        "webp": "/assets/img/carousel-2-square.webp",
+        "jpeg": "/assets/img/carousel-2-square.jpg",
+        "webpSrcset": "/assets/img/carousel-2-square-480.webp 480w, /assets/img/carousel-2-square.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-2-square-480.jpg 480w, /assets/img/carousel-2-square.jpg 960w",
         "full": "/assets/img/carousel-2-full.jpg",
-        "desktopJpeg": "/assets/img/carousel-2-square.jpg",
-        "desktopWebp": "/assets/img/carousel-2-square.webp",
-        "desktopJpegSrcset": "/assets/img/carousel-2-square-480.jpg 480w, /assets/img/carousel-2-square.jpg 960w",
-        "desktopWebpSrcset": "/assets/img/carousel-2-square-480.webp 480w, /assets/img/carousel-2-square.webp 960w",
         "alt": "Диагностика на авторефкератометре POTEC",
         "position": "center top"
       },
       {
-        "webp": "/assets/img/carousel-3.webp",
-        "jpeg": "/assets/img/carousel-3.jpg",
-        "webpSrcset": "/assets/img/carousel-3-480.webp 480w, /assets/img/carousel-3.webp 960w",
-        "jpegSrcset": "/assets/img/carousel-3-480.jpg 480w, /assets/img/carousel-3.jpg 960w",
+        "webp": "/assets/img/carousel-3-square.webp",
+        "jpeg": "/assets/img/carousel-3-square.jpg",
+        "webpSrcset": "/assets/img/carousel-3-square-480.webp 480w, /assets/img/carousel-3-square.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-3-square-480.jpg 480w, /assets/img/carousel-3-square.jpg 960w",
         "full": "/assets/img/carousel-3-full.jpg",
-        "desktopJpeg": "/assets/img/carousel-3-square.jpg",
-        "desktopWebp": "/assets/img/carousel-3-square.webp",
-        "desktopJpegSrcset": "/assets/img/carousel-3-square-480.jpg 480w, /assets/img/carousel-3-square.jpg 960w",
-        "desktopWebpSrcset": "/assets/img/carousel-3-square-480.webp 480w, /assets/img/carousel-3-square.webp 960w",
         "alt": "Рабочий кабинет детского офтальмолога",
-        "position": "center 18%"
+        "position": "center"
       },
       {
-        "webp": "/assets/img/carousel-4.webp",
-        "jpeg": "/assets/img/carousel-4.jpg",
-        "webpSrcset": "/assets/img/carousel-4-480.webp 480w, /assets/img/carousel-4.webp 960w",
-        "jpegSrcset": "/assets/img/carousel-4-480.jpg 480w, /assets/img/carousel-4.jpg 960w",
+        "webp": "/assets/img/carousel-4-square.webp",
+        "jpeg": "/assets/img/carousel-4-square.jpg",
+        "webpSrcset": "/assets/img/carousel-4-square-480.webp 480w, /assets/img/carousel-4-square.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-4-square-480.jpg 480w, /assets/img/carousel-4-square.jpg 960w",
         "full": "/assets/img/carousel-4-full.jpg",
-        "desktopJpeg": "/assets/img/carousel-4-square.jpg",
-        "desktopWebp": "/assets/img/carousel-4-square.webp",
-        "desktopJpegSrcset": "/assets/img/carousel-4-square-480.jpg 480w, /assets/img/carousel-4-square.jpg 960w",
-        "desktopWebpSrcset": "/assets/img/carousel-4-square-480.webp 480w, /assets/img/carousel-4-square.webp 960w",
         "alt": "Имамгаязова Лейла Аскатовна в очках в кабинете детской поликлиники",
         "position": "center top"
       },
       {
-        "webp": "/assets/img/carousel-5.webp",
-        "jpeg": "/assets/img/carousel-5.jpg",
-        "webpSrcset": "/assets/img/carousel-5-480.webp 480w, /assets/img/carousel-5.webp 960w",
-        "jpegSrcset": "/assets/img/carousel-5-480.jpg 480w, /assets/img/carousel-5.jpg 960w",
+        "webp": "/assets/img/carousel-5-square.webp",
+        "jpeg": "/assets/img/carousel-5-square.jpg",
+        "webpSrcset": "/assets/img/carousel-5-square-480.webp 480w, /assets/img/carousel-5-square.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-5-square-480.jpg 480w, /assets/img/carousel-5-square.jpg 960w",
         "full": "/assets/img/carousel-5-full.jpg",
-        "desktopJpeg": "/assets/img/carousel-5-square.jpg",
-        "desktopWebp": "/assets/img/carousel-5-square.webp",
-        "desktopJpegSrcset": "/assets/img/carousel-5-square-480.jpg 480w, /assets/img/carousel-5-square.jpg 960w",
-        "desktopWebpSrcset": "/assets/img/carousel-5-square-480.webp 480w, /assets/img/carousel-5-square.webp 960w",
         "alt": "Приём в детской поликлинике Благовещенской ЦРБ",
         "position": "center top"
       }
@@ -246,53 +226,79 @@
   },
   "experience": {
     "title": "Опыт и образование",
-    "lede": "Образование, квалификация и работа — в одной ленте.",
-    "timeline": [
+    "columns": [
       {
-        "year": "1988",
-        "icon": "diploma",
-        "text": "Высшее медицинское образование, педиатрический факультет (Башкирский государственный медицинский институт, Уфа)."
+        "title": "Образование и квалификация",
+        "timeline": [
+          {
+            "year": "1988",
+            "icon": "diploma",
+            "text": "Высшее медицинское образование, педиатрический факультет (Башкирский государственный медицинский институт, Уфа)."
+          },
+          {
+            "year": "1992",
+            "icon": "diploma",
+            "text": "Интернатура по специальности «Педиатрия» (Хабаровский ГМИ)."
+          },
+          {
+            "year": "1994",
+            "icon": "eye",
+            "text": "Первичная специализация по офтальмологии и цикл «Современные методы диагностики и лечения глаз у детей» (Уфимский НИИ глазных болезней)."
+          },
+          {
+            "year": "2019",
+            "icon": "book",
+            "text": "Повышение квалификации «Организация здравоохранения и общественное здоровье» (144 ч, Оренбург)."
+          },
+          {
+            "year": "2022",
+            "icon": "book",
+            "text": "Повышение квалификации «Аппаратные методы лечения в офтальмологии» (36 ч, ЧОУ ДПО «РАДО», Тольятти)."
+          },
+          {
+            "year": "2024",
+            "icon": "eye",
+            "items": [
+              "Периодическая аккредитация по специальности «Офтальмология» (действует до 2029 года).",
+              "Повышение квалификации «Неотложные состояния в офтальмологии» (144 ч, БГМУ Минздрава России, Уфа)."
+            ]
+          }
+        ]
       },
       {
-        "year": "1988–1993",
-        "icon": "work",
-        "text": "Интернатура по специальности «Педиатрия» (Хабаровский ГМИ, 1992) и работа участковым врачом-педиатром в г. Петропавловске-Камчатском."
-      },
-      {
-        "year": "1993",
-        "icon": "work",
-        "text": "Начало работы в ГБУЗ РБ «Благовещенская ЦРБ»."
-      },
-      {
-        "year": "1994",
-        "icon": "eye",
-        "text": "Первичная специализация по офтальмологии и цикл «Современные методы диагностики и лечения глаз у детей» (Уфимский НИИ глазных болезней). Начало работы врачом-офтальмологом (детским офтальмологом) в ГБУЗ РБ «Благовещенская ЦРБ», организация районной педиатрической офтальмологической службы и аппаратного кабинета."
-      },
-      {
-        "year": "2019",
-        "icon": "book",
-        "text": "Повышение квалификации «Организация здравоохранения и общественное здоровье» (144 ч, Оренбург)."
-      },
-      {
-        "year": "2022",
-        "icon": "book",
-        "text": "Повышение квалификации «Аппаратные методы лечения в офтальмологии» (36 ч, ЧОУ ДПО «РАДО», Тольятти)."
-      },
-      {
-        "year": "2024 — настоящее время",
-        "icon": "eye",
-        "now": true,
-        "items": [
-          "Периодическая аккредитация по специальности «Офтальмология» (действует до 2029 года).",
-          "Повышение квалификации «Неотложные состояния в офтальмологии» (144 ч, БГМУ Минздрава России, Уфа).",
-          "Приём детей и подростков в новой детской поликлинике ГБУЗ РБ «Благовещенская ЦРБ»."
+        "title": "Опыт работы",
+        "timeline": [
+          {
+            "year": "1988–1993",
+            "icon": "work",
+            "text": "Работа участковым врачом-педиатром в г. Петропавловске-Камчатском."
+          },
+          {
+            "year": "1993",
+            "icon": "work",
+            "text": "Начало работы в ГБУЗ РБ «Благовещенская ЦРБ»."
+          },
+          {
+            "year": "1994",
+            "icon": "eye",
+            "text": "Врач-офтальмолог (детский офтальмолог) в ГБУЗ РБ «Благовещенская ЦРБ», организация районной педиатрической офтальмологической службы и аппаратного кабинета."
+          },
+          {
+            "year": "Настоящее время",
+            "icon": "eye",
+            "now": true,
+            "items": [
+              "Приём детей и подростков в новой детской поликлинике ГБУЗ РБ «Благовещенская ЦРБ».",
+              "Профилактика близорукости в школах и детских садах."
+            ]
+          }
         ]
       }
     ]
   },
   "documents": {
     "title": "Документы и награды",
-    "caption": "Оригиналы документов предъявляются по запросу",
+    "caption": "Оригиналы документов предъявляются по запросу.",
     "items": [
       {
         "id": "accreditation",

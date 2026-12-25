@@ -101,19 +101,13 @@ function ctaRow() {
     <a class="icon-btn icon-btn-mail" href="${esc(c.emailHref)}" aria-label="Написать на почту">${icons.mail}</a>`;
 }
 
-function picture({ webp, jpeg, webpSrcset, jpegSrcset, sizes, width, height, alt, className, extra = "", position = "", desktopWebpSrcset = "", desktopJpegSrcset = "", desktopSizes = "" }) {
+function picture({ webp, jpeg, webpSrcset, jpegSrcset, sizes, width, height, alt, className, extra = "", position = "" }) {
   const style = position ? ` style="object-position: ${esc(position)}"` : "";
   const webpSet = webpSrcset || webp;
   const jpegSet = jpegSrcset ? ` srcset="${esc(jpegSrcset)}"` : "";
   const sizesAttr = sizes ? ` sizes="${esc(sizes)}"` : "";
-  const desktopSizesAttr = desktopSizes ? ` sizes="${esc(desktopSizes)}"` : sizesAttr;
-  const desktopSources = desktopWebpSrcset && desktopJpegSrcset
-    ? `<source media="(min-width: 900px)" type="image/webp" srcset="${esc(desktopWebpSrcset)}"${desktopSizesAttr}>
-          <source media="(min-width: 900px)" srcset="${esc(desktopJpegSrcset)}"${desktopSizesAttr}>
-          `
-    : "";
   return `<picture>
-          ${desktopSources}<source type="image/webp" srcset="${esc(webpSet)}"${sizesAttr}>
+          <source type="image/webp" srcset="${esc(webpSet)}"${sizesAttr}>
           <img class="${esc(className)}" src="${esc(jpeg)}"${jpegSet}${sizesAttr} width="${width}" height="${height}" alt="${esc(alt)}"${style} ${extra}>
         </picture>`;
 }
@@ -193,19 +187,25 @@ const folds = data.services.items.map((item) => {
 const aboutLead = data.about.lead.map((text) => `<span>${esc(text)}</span>`).join("");
 const aboutWork = data.about.work.map((text) => `<p>${esc(text)}</p>`).join("");
 
-const timeline = data.experience.timeline.map((item) => {
-  const body = item.items
-    ? `<ul class="tl-list">${item.items.map((text) => `<li><p class="tl-text">${esc(text)}</p></li>`).join("")}</ul>`
-    : `<p class="tl-text">${esc(item.text)}</p>`;
-  const note = item.note ? `<p class="tl-note">${esc(item.note)}</p>` : "";
-  return `<li class="tl${item.now ? " is-now" : ""}">
+function renderTimeline(items) {
+  return items.map((item) => {
+    const body = item.items
+      ? `<ul class="tl-list">${item.items.map((text) => `<li><p class="tl-text">${esc(text)}</p></li>`).join("")}</ul>`
+      : `<p class="tl-text">${esc(item.text)}</p>`;
+    const note = item.note ? `<p class="tl-note">${esc(item.note)}</p>` : "";
+    return `<li class="tl${item.now ? " is-now" : ""}">
       <span class="tl-mark">${timelineIcon(item.icon)}</span>
       <div>
         <p class="tl-year">${esc(item.year)}</p>
         ${body}${note}
       </div>
     </li>`;
-}).join("");
+  }).join("");
+}
+
+const pathColumns = data.experience.columns.map((column) => `<div class="path-col"${column.title ? ` aria-label="${esc(column.title)}"` : ""}>
+          <ol class="timeline">${renderTimeline(column.timeline)}</ol>
+        </div>`).join("");
 
 const books = data.library.items.map((item) => `<button class="book" type="button" data-image="${esc(item.cover)}" data-author="${esc(item.author)}" data-title="${esc(item.title)}" data-edition="${esc(item.edition)}" data-why="${esc(item.why)}" data-publisher="${esc(item.publisher)}">
       <img src="${esc(item.cover)}" alt="${esc(item.author)}. ${esc(item.title)}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
@@ -224,14 +224,13 @@ const mediaItems = data.media.items.map((item) => {
       </article>`;
 }).join("");
 
-const carouselSizes = "calc(100vw - 2rem)";
-const carouselDesktopSizes = "960px";
+const carouselSizes = "(min-width: 900px) 960px, calc(100vw - 2rem)";
 const carouselSlides = person.carousel.map((slide, index) => {
   const loading = index === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
   const full = slide.full || slide.jpeg;
   return `<figure class="hero-slide" id="hero-slide-${index + 1}">
             <a class="hero-slide-link" href="${esc(full)}" data-fancybox="gallery" data-caption="${esc(slide.alt)}">
-              ${picture({ ...slide, sizes: carouselSizes, desktopSizes: carouselDesktopSizes, width: 960, height: 720, className: "", extra: loading })}
+              ${picture({ ...slide, sizes: carouselSizes, width: 960, height: 960, className: "", extra: loading })}
             </a>
           </figure>`;
 }).join("");
@@ -344,16 +343,15 @@ const indexHtml = `<!doctype html>
     <section class="section" id="experience">
       <div class="wrap path-wrap">
         <h2>${esc(data.experience.title)}</h2>
-        <p class="lede">${esc(data.experience.lede)}</p>
-        <div class="path-single"><ol class="timeline">${timeline}</ol></div>
+        <div class="path-cols">${pathColumns}</div>
       </div>
     </section>
 
     <section class="section" id="documents">
       <div class="wrap">
         <h2>${esc(data.documents.title)}</h2>
+        <p class="lede">${esc(data.documents.caption)}</p>
         <div class="doc-track" tabindex="0" role="region" aria-label="Документы и награды">${docs}</div>
-        <p class="doc-caption">${esc(data.documents.caption)}</p>
       </div>
     </section>
 
