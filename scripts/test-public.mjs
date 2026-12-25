@@ -50,7 +50,7 @@ ok(css.includes("#documents, #documents .wrap, .doc-track { background: transpar
 ok(css.includes(".doc-track { display: flex; gap: 0.75rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.2rem 1rem 0.2rem; scrollbar-width: none; }") && css.includes(".doc-track::-webkit-scrollbar { display: none; height: 0; }"), "mobile documents scroller is full-bleed without a scrollbar");
 ok(css.includes("cursor: pointer; box-shadow: none; }") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; }") && css.includes("min-height: 8.4rem; box-shadow: var(--shadow); }"), "mobile document cards drop clipped shadows and desktop grid restores them");
 ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
-ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#F5892B") && css.includes("#E0620E"), "contact arrow and mail styles");
+ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#F48324") && css.includes("#DE610E"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
 ok(index.includes(data.documents.caption) && css.includes(".doc-caption { margin: 0.65rem 0 1rem;") && css.includes(".doc-caption { margin-top: 1.25rem; }"), "documents caption with compact mobile space under the cards");
 ok(index.includes(data.footer.copy), "footer copy");
@@ -80,8 +80,8 @@ ok(index.includes("doc-item-award") && !index.includes("Отличник здр�
 ok(index.includes("doc-item-live"), "accreditation card");
 ok(index.includes("media-list"), "media list");
 ok(index.includes("contact-icon-phone") && index.includes("contact-icon-max") && index.includes("contact-icon-tg") && index.includes("contact-icon-wa") && index.includes("contact-icon-mail"), "contact icons");
-ok(index.includes("M508.211 878.328") && index.includes("#37AEE2") && index.includes("#1E96C8") && index.includes("#60F67B") && index.includes("#12B854") && index.includes("#27856B") && index.includes("#F5892B") && !index.includes("M12 3.2c-4.7 0-8.5 3.3-8.5 7.4"), "official circular messenger and contact app icons");
-ok(css.includes(".icon-btn svg { width: 100%; height: 100%; display: block; }") && css.includes(".contact-icon svg { width: 100%; height: 100%; display: block; }") && css.includes("border-radius: 50%; overflow: hidden;"), "contact app icons fill circular buttons");
+ok(index.includes("M508.211 878.328") && index.includes("M16.906 7.224") && index.includes("M17.472 14.382") && index.includes("icon-tabler") === false && index.includes('viewBox="0 0 22 22"') && index.includes('fill="#FFFFFF"') && css.includes("#3B7BFF") && css.includes("#7B4BFF") && css.includes("#34ADE5") && css.includes("#1D93D2") && css.includes("#35DC74") && css.includes("#1EB958") && css.includes("#268268") && css.includes("#F48324") && css.includes("#DE610E") && !index.includes("M12 3.2c-4.7 0-8.5 3.3-8.5 7.4"), "unified white 22px contact glyphs on brand gradient circles");
+ok(css.includes(".icon-btn svg { width: 22px; height: 22px; display: block; }") && css.includes(".contact-icon svg { width: 22px; height: 22px; display: block; }") && css.includes(".contact-icon { flex: none; width: 44px; height: 44px;") && css.includes("border-radius: 50%; overflow: hidden;"), "contact glyphs stay 22px inside circular buttons");
 ok(privacy.includes("встроена карта Яндекса") && !privacy.includes("Встроенных виджетов, карт и плееров нет"), "privacy discloses embedded map");
 ok(!index.includes("meta-warn") && !index.includes("meta-tip") && !css.includes("meta-warn") && !js.includes("meta-warn"), "whatsapp card has no meta warning");
 ok(!index.includes("legal-note"), "no legal-note warning");
