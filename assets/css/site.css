@@ -98,7 +98,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .hero-carousel-track:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 .hero-slide { flex: 0 0 100%; width: 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
 .hero-slide-link { display: block; cursor: zoom-in; }
-.hero-slide img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: center top; }
+.hero-slide img { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; object-fit: cover; object-position: center top; }
 .hero-carousel-btn { position: absolute; top: 50%; z-index: 2; width: 44px; height: 44px; min-width: 44px; min-height: 44px; margin-top: -22px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, 0.92); color: var(--brand); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); }
 .hero-carousel-btn svg { width: 20px; height: 20px; }
 .hero-carousel-btn[data-prev] { left: 0.55rem; }
@@ -187,7 +187,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 
 .doc-caption { margin: 0.65rem 0 1rem; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
 #documents, #documents .wrap, .doc-track { background: transparent; }
-.doc-track { display: flex; gap: 0.75rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.2rem 1rem 0.2rem; scrollbar-width: none; }
+.doc-track { display: flex; gap: 0.8rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.2rem 1rem 0.2rem; scrollbar-width: none; }
 .doc-track::-webkit-scrollbar { display: none; height: 0; }
 .doc-item { flex: 0 0 85%; width: 85%; box-sizing: border-box; display: flex; gap: 0.75rem; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 0.95rem 1rem; font: inherit; color: inherit; text-align: left; cursor: pointer; box-shadow: none; }
 .doc-copy { min-width: 0; display: grid; gap: 0.15rem; }
@@ -318,7 +318,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: "copy photo" "cta photo"; column-gap: 2.4rem; row-gap: 1.15rem; align-items: center; }
   .hero-copy { align-self: end; }
   .hero-carousel { align-self: center; }
-  .hero-slide img { aspect-ratio: 1 / 1; }
   .icon-btn { flex-basis: 48px; width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
   .section { padding: 4rem 0; }
   .slider-nav { display: flex; justify-content: flex-end; gap: 0.4rem; margin-bottom: 0.35rem; }
@@ -332,7 +331,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .map-card { height: 100%; }
   .map-frame { flex: 1 1 auto; min-height: 280px; }
   .map-widget { height: 100%; min-height: 280px; }
-  .doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; }
+  .doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }
   .doc-caption { margin-top: 1.25rem; }
   .doc-item { flex: none; width: auto; min-height: 8.4rem; box-shadow: var(--shadow); }
   .timeline::before { left: 19px; }
