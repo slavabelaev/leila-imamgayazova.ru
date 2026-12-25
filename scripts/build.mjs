@@ -29,6 +29,8 @@ const icons = {
   award: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="8" r="4"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5 8 21l4-2 4 2-1-8.5"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v6c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6z"/></svg>`,
   phone: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.1 3.4c.45-.45 1.14-.58 1.72-.32l2.05.92c.58.26.94.84.9 1.47l-.2 2.55c-.04.5-.34.94-.8 1.16l-1.2.58a12.4 12.4 0 0 0 5.77 5.77l.58-1.2c.22-.46.66-.76 1.16-.8l2.55-.2c.63-.04 1.21.32 1.47.9l.92 2.05c.26.58.13 1.27-.32 1.72l-1.28 1.28c-.5.5-1.22.72-1.92.58A16.7 16.7 0 0 1 4.14 6.6c-.14-.7.08-1.42.58-1.92L7.1 3.4z"/></svg>`,
+  mail: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Zm1.6.8 6.4 4.2 6.4-4.2H5.6ZM18.5 18a.5.5 0 0 0 .5-.5V8.7l-6.6 4.3a.8.8 0 0 1-.8 0L5 8.7V17.5c0 .3.2.5.5.5h13Z"/></svg>`,
+  arrow: `<svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>`,
   fold: `<svg class="fold-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>`,
   book: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16V19H4zM12 6.5V19"/></svg>`,
   work: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.2-5 3.2 10 2.2-5H21"/></svg>`,
@@ -47,8 +49,13 @@ function contactIcon(kind, icon) {
   return `<span class="contact-icon contact-icon-${kind}" aria-hidden="true">${icon}</span>`;
 }
 
-function contactCopy(label) {
-  return `<span class="contact-copy"><span>${esc(label)}</span><strong>${esc(contacts.phone)}</strong></span>`;
+function contactCopy(label, value) {
+  return `<span class="contact-copy"><span>${esc(label)}</span><strong>${esc(value)}</strong></span>`;
+}
+
+function contactCard({ href, kind, icon, label, value, external = false }) {
+  const rel = external ? ` rel="noopener noreferrer"` : "";
+  return `<a class="contact-card" href="${esc(href)}"${rel}>${contactIcon(kind, icon)}${contactCopy(label, value)}${icons.arrow}</a>`;
 }
 
 function ctaRow() {
@@ -56,7 +63,8 @@ function ctaRow() {
   return `<a class="btn btn-primary" href="${esc(c.phoneHref)}">${esc(data.cta.primary)}</a>
     <a class="icon-btn icon-btn-max" href="${esc(c.maxHref)}" rel="noopener noreferrer" aria-label="Написать в MAX">${icons.max}</a>
     <a class="icon-btn icon-btn-tg" href="${esc(c.telegramHref)}" rel="noopener noreferrer" aria-label="Написать в Telegram">${icons.telegram}</a>
-    <a class="icon-btn icon-btn-wa" href="${esc(c.whatsappHref)}" rel="noopener noreferrer" aria-label="Написать в WhatsApp">${icons.whatsapp}</a>`;
+    <a class="icon-btn icon-btn-wa" href="${esc(c.whatsappHref)}" rel="noopener noreferrer" aria-label="Написать в WhatsApp">${icons.whatsapp}</a>
+    <a class="icon-btn icon-btn-mail" href="${esc(c.emailHref)}" aria-label="Написать на почту">${icons.mail}</a>`;
 }
 
 function picture({ webp, jpeg, width, height, alt, className, extra = "" }) {
@@ -109,6 +117,7 @@ const jsonLd = {
   url: site.url + "/",
   image: site.url + "/assets/img/og.jpg",
   telephone: "+79174742032",
+  email: contacts.email,
   description: site.description,
   knowsLanguage: ["ru"]
 };
@@ -302,10 +311,11 @@ const indexHtml = `<!doctype html>
       <div class="wrap">
         <h2>Контакты</h2>
         <div class="contact-cards">
-          <a class="contact-card" href="${esc(contacts.phoneHref)}">${contactIcon("phone", icons.phone)}${contactCopy("Телефон")}</a>
-          <a class="contact-card" href="${esc(contacts.maxHref)}" rel="noopener noreferrer">${contactIcon("max", icons.max)}${contactCopy("MAX")}</a>
-          <a class="contact-card" href="${esc(contacts.telegramHref)}" rel="noopener noreferrer">${contactIcon("tg", icons.telegram)}${contactCopy("Telegram")}</a>
-          <a class="contact-card" href="${esc(contacts.whatsappHref)}" rel="noopener noreferrer">${contactIcon("wa", icons.whatsapp)}${contactCopy("WhatsApp")}</a>
+          ${contactCard({ href: contacts.phoneHref, kind: "phone", icon: icons.phone, label: "Телефон", value: contacts.phone })}
+          ${contactCard({ href: contacts.maxHref, kind: "max", icon: icons.max, label: "MAX", value: contacts.phone, external: true })}
+          ${contactCard({ href: contacts.telegramHref, kind: "tg", icon: icons.telegram, label: "Telegram", value: contacts.phone, external: true })}
+          ${contactCard({ href: contacts.whatsappHref, kind: "wa", icon: icons.whatsapp, label: "WhatsApp", value: contacts.phone, external: true })}
+          ${contactCard({ href: contacts.emailHref, kind: "mail", icon: icons.mail, label: "Почта", value: contacts.email })}
         </div>
       </div>
     </section>

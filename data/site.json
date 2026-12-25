@@ -51,7 +51,9 @@
     "telegramHref": "https://t.me/+79174742032",
     "whatsapp": "WhatsApp",
     "whatsappHref": "https://wa.me/79174742032",
-    "whatsappLegal": "WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ"
+    "whatsappLegal": "WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ",
+    "email": "imamghaiazova63@mail.ru",
+    "emailHref": "mailto:imamghaiazova63@mail.ru"
   },
   "cta": {
     "primary": "Позвонить"
