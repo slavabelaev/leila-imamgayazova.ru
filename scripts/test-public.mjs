@@ -40,7 +40,7 @@ ok(index.includes('id="visit"') && index.includes("Как проходит пр�
 ok(index.includes('id="faq"') && index.includes("С какого возраста нужно проверять зрение ребёнку?") && index.includes("Нужно ли приносить старые выписки и очки?"), "faq section");
 ok(!index.includes("Направления работы") && !index.includes("Публикации и репортажи"), "no uneven section kickers");
 ok(index.includes('class="wrap about-wrap"') && !index.includes("prose about-wrap"), "about heading uses section typography");
-ok(index.includes("2024 — настоящее время") && !index.includes(">Настоящее время<") && index.indexOf("1988–1993") < index.indexOf(">1993<"), "timeline chronological");
+ok(index.includes(">Настоящее время<") && index.includes("Образование и квалификация") && index.includes("Опыт работы") && index.indexOf("1988–1993") < index.indexOf(">1993<"), "timeline columns and work chronology");
 ok(index.includes("https://bash.news/bst/respublika-live/136775-radii-xabirov-respublika-live-g-blagoveshhensk-den-goroda-2026-g"), "respublika live link");
 ok(css.includes("padding-bottom: calc(5.5rem + env(safe-area-inset-bottom))"), "mobile footer clears dock");
 ok(css.includes(".contacts-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);"), "desktop contacts two-column map layout");
@@ -54,7 +54,7 @@ ok(css.includes("cursor: pointer; box-shadow: none; }") && css.includes(".doc-tr
 ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#F48324") && css.includes("#DE610E"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
-ok(index.includes(data.documents.caption) && css.includes(".doc-caption { margin: 0.65rem 0 1rem;") && css.includes(".doc-caption { margin-top: 1.25rem; }"), "documents caption with compact mobile space under the cards");
+ok(index.includes(`<h2>${data.documents.title}</h2>`) && index.includes(`<p class="lede">${data.documents.caption}</p>`) && index.indexOf(`<h2>${data.documents.title}</h2>`) < index.indexOf(`<p class="lede">${data.documents.caption}</p>`) && index.indexOf(`<p class="lede">${data.documents.caption}</p>`) < index.indexOf('class="doc-track"') && !index.includes("doc-caption") && !css.includes("doc-caption"), "documents caption sits under the heading as a lede");
 ok(index.includes(data.footer.copy), "footer copy");
 ok(index.includes("/privacy.html"), "privacy link");
 ok(!index.includes("<form"), "no forms");
@@ -109,8 +109,9 @@ ok(!index.includes("meta-warn") && !index.includes("meta-tip") && !css.includes(
 ok(!index.includes("legal-note"), "no legal-note warning");
 ok(index.includes('id="about"') && index.includes("Обо мне") && index.includes("about-lead") && index.includes("about-work"), "about section");
 ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку, чтобы открыть описание.") && index.includes(data.library.lede), "library section");
-ok(index.includes('class="path-single"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
-ok(!index.includes("exp-cols"), "no two-column experience list");
+ok(index.includes('class="path-cols"') && index.includes('class="path-col"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
+ok(css.includes(".path-cols { display: grid; gap: 1.6rem; }") && css.includes(".path-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }"), "experience timeline is one column on mobile and two columns on desktop");
+ok(!index.includes("exp-cols") && !index.includes("path-single") && !index.includes("в одной ленте"), "old single-track experience layout removed");
 ok(index.includes('class="folds"') && index.includes('details class="fold study"') && index.includes("study-title") && index.includes("fold-icon"), "service accordions");
 ok(index.includes('data-fancybox="gallery"') && index.includes("/assets/vendor/fancybox/fancybox.css"), "fancybox gallery");
 ok(js.includes("Fancybox.bind"), "fancybox init");
@@ -124,10 +125,14 @@ for (const item of data.library.items) {
   ok(index.includes(item.cover), `cover: ${item.cover}`);
   ok(bookFiles.includes(item.cover.split("/").pop()), `cover file: ${item.cover}`);
 }
-for (const item of data.experience.timeline) {
-  ok(index.includes(item.year), `timeline year: ${item.year}`);
-  if (item.text) ok(index.includes(item.text), `timeline text: ${item.year}`);
-  for (const text of item.items || []) ok(index.includes(text), `timeline item: ${text.slice(0, 40)}`);
+ok(data.experience.columns.length === 2, "two experience columns");
+for (const column of data.experience.columns) {
+  ok(index.includes(column.title), `timeline column: ${column.title}`);
+  for (const item of column.timeline) {
+    ok(index.includes(item.year), `timeline year: ${item.year}`);
+    if (item.text) ok(index.includes(item.text), `timeline text: ${item.year}`);
+    for (const text of item.items || []) ok(index.includes(text), `timeline item: ${text.slice(0, 40)}`);
+  }
 }
 
 if (failures.length) {
