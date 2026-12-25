@@ -129,6 +129,10 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .btn-primary:hover, .btn-primary:focus-visible { background: var(--brand-hover); }
 .btn-ghost { background: transparent; color: var(--brand); border-color: var(--brand); }
 
+.services { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; gap: 0.7rem; }
+.services li { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1rem 1.05rem; box-shadow: var(--shadow); }
+.services h3 { margin: 0 0 0.35rem; color: var(--brand); }
+.services p { margin: 0; color: var(--muted); }
 .folds { margin-top: 0.4rem; display: grid; gap: 0.55rem; }
 .fold { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 0.85rem 1.05rem; box-shadow: var(--shadow); transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 .fold:hover { border-color: #c9d8d2; }
@@ -150,6 +154,11 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .about-lead, .about-work { margin: 0; }
 .about-lead span, .about-work p { display: block; margin: 0 0 0.85rem; }
 .about-work p:last-child, .about-lead span:last-child { margin-bottom: 0; }
+.visit-wrap { max-width: none; }
+.steps { margin: 0.2rem 0 1rem; padding-left: 1.25rem; }
+.steps li { margin: 0.4rem 0; }
+.visit-bring { margin: 0; color: var(--muted); }
+.visit-bring strong { color: var(--ink); }
 
 .path-wrap { max-width: 44rem; }
 .timeline { list-style: none; margin: 0.4rem 0 0; padding: 0; position: relative; }
@@ -221,6 +230,8 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .media-list { display: grid; gap: 0.8rem; align-items: stretch; }
 .media-card { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow); }
 .media-card p { margin: 0.35rem 0 0; color: var(--muted); }
+.media-card h3 a { color: var(--brand); text-decoration: none; }
+.media-card h3 a:hover, .media-card h3 a:focus-visible { text-decoration: underline; }
 .media-meta { margin: 0; color: var(--brand); font-size: 0.82rem; font-weight: 700; }
 
 .contact-cards { display: grid; gap: 0.7rem; }
@@ -232,6 +243,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .contact-icon-tg { background: #2AABEE; }
 .contact-icon-wa { background: #25D366; }
 .contact-icon-mail { background: #E66C12; }
+.contact-icon-map { background: #1B5B4A; }
 .contact-copy { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.15rem; }
 .contact-copy span { color: var(--muted); font-size: 0.85rem; }
 .contact-card strong { font-weight: 700; overflow-wrap: anywhere; }
@@ -251,7 +263,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 
 @media (max-width: 899px) {
   body.dock-on { padding-bottom: 0; }
-  body.dock-on .site-footer { padding-bottom: calc(1.2rem + var(--dock)); }
+  body.dock-on .site-footer { padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
 }
 @media (min-width: 720px) {
   .hero-actions.cta-row { justify-content: flex-start; }
@@ -280,6 +292,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .library-slider .slider-track { scrollbar-width: thin; }
   .library-slider .slider-track::-webkit-scrollbar { display: block; height: 8px; }
   .media-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }
+  .services { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }
   .contact-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }
   .doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
   .doc-item { flex: none; width: auto; min-height: 8.4rem; }
@@ -292,6 +305,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
   .site-footer .wrap > p { margin: 0; }
   .doc-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .library-slider { --cover-h: 240px; }
   .library-slider .slider-nav { display: flex; }
   .about-wrap { max-width: none; }

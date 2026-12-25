@@ -34,7 +34,8 @@ const icons = {
   fold: `<svg class="fold-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>`,
   book: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16V19H4zM12 6.5V19"/></svg>`,
   work: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.2-5 3.2 10 2.2-5H21"/></svg>`,
-  eye: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" rx="8.5" ry="5.2"/><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" r="2.2"/></svg>`
+  eye: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" rx="8.5" ry="5.2"/><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" r="2.2"/></svg>`,
+  pin: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8c-3.3 0-6 2.6-6 5.9 0 4.4 6 12.5 6 12.5s6-8.1 6-12.5c0-3.3-2.7-5.9-6-5.9zm0 8.1a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>`
 };
 
 function timelineIcon(name) {
@@ -67,10 +68,11 @@ function ctaRow() {
     <a class="icon-btn icon-btn-mail" href="${esc(c.emailHref)}" aria-label="Написать на почту">${icons.mail}</a>`;
 }
 
-function picture({ webp, jpeg, width, height, alt, className, extra = "" }) {
+function picture({ webp, jpeg, width, height, alt, className, extra = "", position = "" }) {
+  const style = position ? ` style="object-position: ${esc(position)}"` : "";
   return `<picture>
           <source type="image/webp" srcset="${esc(webp)}">
-          <img class="${esc(className)}" src="${esc(jpeg)}" width="${width}" height="${height}" alt="${esc(alt)}" ${extra}>
+          <img class="${esc(className)}" src="${esc(jpeg)}" width="${width}" height="${height}" alt="${esc(alt)}"${style} ${extra}>
         </picture>`;
 }
 
@@ -110,6 +112,8 @@ const jsonLd = {
   medicalSpecialty: ["Офтальмология", "Детская офтальмология"],
   address: {
     "@type": "PostalAddress",
+    streetAddress: "ул. Комарова, д. 2",
+    postalCode: "453431",
     addressLocality: site.city,
     addressRegion: site.region,
     addressCountry: "RU"
@@ -123,6 +127,18 @@ const jsonLd = {
 };
 
 const navLinks = data.nav.map((item) => `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`).join("");
+
+const highlights = data.services.highlights.map((item) => `<li>
+        <h3>${esc(item.title)}</h3>
+        <p>${esc(item.text)}</p>
+      </li>`).join("");
+
+const visitSteps = data.visit.steps.map((text) => `<li>${esc(text)}</li>`).join("");
+
+const faqFolds = data.faq.items.map((item) => `<details class="fold">
+      <summary>${esc(item.q)}${icons.fold}</summary>
+      <p>${esc(item.a)}</p>
+    </details>`).join("");
 
 const folds = data.services.items.map((item) => {
   const blocks = item.blocks.map((block) => `<p><strong>${esc(block.label)}.</strong> ${esc(block.text)}</p>`).join("\n      ");
@@ -249,19 +265,34 @@ const indexHtml = `<!doctype html>
 
     <section class="section" id="care">
       <div class="wrap">
-        <p class="kicker">${esc(data.services.kicker)}</p>
         <h2>${esc(data.services.title)}</h2>
         <p class="lede">${esc(data.services.lede)}</p>
+        <ul class="services">${highlights}</ul>
         <div class="folds">${folds}</div>
       </div>
     </section>
 
     <section class="section" id="about">
-      <div class="wrap prose about-wrap">
+      <div class="wrap about-wrap">
         <h2>${esc(data.about.title)}</h2>
         <p class="about-lead">${aboutLead}</p>
         <h3>${esc(data.about.workTitle)}</h3>
         <div class="about-work">${aboutWork}</div>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="wrap visit-wrap">
+        <h2>${esc(data.visit.title)}</h2>
+        <ol class="steps">${visitSteps}</ol>
+        <p class="visit-bring"><strong>Что взять с собой.</strong> ${esc(data.visit.bring)}</p>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <h2>${esc(data.faq.title)}</h2>
+        <div class="folds">${faqFolds}</div>
       </div>
     </section>
 
@@ -301,7 +332,6 @@ const indexHtml = `<!doctype html>
 
     <section class="section" id="media">
       <div class="wrap">
-        <p class="kicker">${esc(data.media.kicker)}</p>
         <h2>${esc(data.media.title)}</h2>
         <div class="media-list">${mediaItems}</div>
       </div>
@@ -316,6 +346,7 @@ const indexHtml = `<!doctype html>
           ${contactCard({ href: contacts.telegramHref, kind: "tg", icon: icons.telegram, label: "Telegram", value: contacts.phone, external: true })}
           ${contactCard({ href: contacts.whatsappHref, kind: "wa", icon: icons.whatsapp, label: "WhatsApp", value: contacts.phone, external: true })}
           ${contactCard({ href: contacts.emailHref, kind: "mail", icon: icons.mail, label: "Почта", value: contacts.email })}
+          ${contactCard({ href: contacts.mapsHref, kind: "map", icon: icons.pin, label: contacts.addressLabel, value: contacts.address, external: true })}
         </div>
       </div>
     </section>
@@ -413,7 +444,7 @@ const privacyHtml = `<!doctype html>
 
       <h2 id="s2">2. Какие данные обрабатываются</h2>
       <p>На сайте нет форм. Сайт не просит имя, телефон, адрес электронной почты, сведения о здоровье и иные персональные данные и ничего из этого не сохраняет.</p>
-      <p>Сайт не собирает персональные данные посетителей. Человек сам звонит или пишет в MAX, Telegram или WhatsApp. Такое обращение обрабатывается в выбранном сервисе связи, а не формой сайта.</p>
+      <p>Сайт не собирает персональные данные посетителей. Человек сам звонит, пишет на почту или в MAX, Telegram или WhatsApp. Такое обращение обрабатывается в выбранном сервисе связи, а не формой сайта.</p>
       <p>Сайт не запрашивает специальные категории персональных данных (статья 10 152-ФЗ). При неотложном состоянии звоните 103 или 112.</p>
 
       <h2 id="s3">3. Цели обработки</h2>
@@ -429,7 +460,7 @@ const privacyHtml = `<!doctype html>
       <h2 id="s6">6. Привлечённые сервисы</h2>
       <p>Сайт размещён на GitHub Pages. При открытии страницы хостинг может записывать IP-адрес и сведения о браузере в технические журналы. Серверы GitHub Pages находятся за пределами Российской Федерации. Это техническая особенность хостинга, а не сбор данных формой сайта.</p>
       <p>Шрифты Manrope и Cormorant Garamond загружаются с этого же сайта. Google Fonts и других внешних шрифтовых сервисов нет. Счётчиков аналитики нет: нет Яндекс Метрики, Google Analytics и иных систем веб-аналитики. Сайт не ставит cookie для аналитики и рекламы. Встроенных виджетов, карт и плееров нет.</p>
-      <p>Ссылки на MAX, Telegram и WhatsApp открывают эти сервисы только если человек сам переходит по ссылке. WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>
+      <p>Ссылки на MAX, Telegram, WhatsApp, почту и Яндекс Карты открывают эти сервисы только если человек сам переходит по ссылке. WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>
 
       <h2 id="s7">7. Сроки хранения</h2>
       <p>Сайт не хранит персональные данные посетителей. Технические журналы хостинга хранятся по правилам GitHub Pages.</p>
