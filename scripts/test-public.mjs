@@ -43,6 +43,7 @@ ok(!index.includes("hero-photo"), "no single hero photo");
 ok(index.includes('theme-color" content="#1B5B4A"'), "emerald theme color");
 ok(index.includes("doc-item-award"), "award card");
 ok(index.includes("doc-item-live"), "accreditation card");
+ok(index.includes("media-list"), "media list");
 
 for (const item of data.services.items) ok(index.includes(item), `service: ${item}`);
 for (const item of data.documents.items) ok(index.includes(item.title), `document: ${item.title}`);

@@ -171,8 +171,8 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .doc-sheet-facts dd { margin: 0; }
 .doc-sheet-text { margin: 0.9rem 0 0; color: var(--muted); }
 
-.media-list { display: grid; gap: 0.8rem; }
-.media-card { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow); }
+.media-list { display: grid; gap: 0.8rem; align-items: stretch; }
+.media-card { display: flex; flex-direction: column; height: 100%; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1rem; box-shadow: var(--shadow); }
 .media-card p { margin: 0.35rem 0 0; color: var(--muted); }
 .media-meta { margin: 0; color: var(--brand); font-size: 0.82rem; font-weight: 700; }
 
@@ -227,6 +227,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .icon-btn svg { width: 24px; height: 24px; }
   .section { padding: 4rem 0; }
   .exp-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 2rem; align-items: start; }
+  .media-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }
   .contact-cards { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }
   .doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; padding-bottom: 0; }
   .doc-item { flex: none; width: auto; min-height: 8.4rem; }
