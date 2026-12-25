@@ -340,13 +340,28 @@ const indexHtml = `<!doctype html>
     <section class="section" id="contacts">
       <div class="wrap">
         <h2>Контакты</h2>
-        <div class="contact-cards">
-          ${contactCard({ href: contacts.phoneHref, kind: "phone", icon: icons.phone, label: "Телефон", value: contacts.phone })}
-          ${contactCard({ href: contacts.maxHref, kind: "max", icon: icons.max, label: "MAX", value: contacts.phone, external: true })}
-          ${contactCard({ href: contacts.telegramHref, kind: "tg", icon: icons.telegram, label: "Telegram", value: contacts.phone, external: true })}
-          ${contactCard({ href: contacts.whatsappHref, kind: "wa", icon: icons.whatsapp, label: "WhatsApp", value: contacts.phone, external: true })}
-          ${contactCard({ href: contacts.emailHref, kind: "mail", icon: icons.mail, label: "Почта", value: contacts.email })}
-          ${contactCard({ href: contacts.mapsHref, kind: "map", icon: icons.pin, label: contacts.addressLabel, value: contacts.address, external: true })}
+        <div class="contacts-layout">
+          <div class="contact-cards">
+            ${contactCard({ href: contacts.phoneHref, kind: "phone", icon: icons.phone, label: "Телефон", value: contacts.phone })}
+            ${contactCard({ href: contacts.maxHref, kind: "max", icon: icons.max, label: "MAX", value: contacts.phone, external: true })}
+            ${contactCard({ href: contacts.telegramHref, kind: "tg", icon: icons.telegram, label: "Telegram", value: contacts.phone, external: true })}
+            ${contactCard({ href: contacts.whatsappHref, kind: "wa", icon: icons.whatsapp, label: "WhatsApp", value: contacts.phone, external: true })}
+            ${contactCard({ href: contacts.emailHref, kind: "mail", icon: icons.mail, label: "Почта", value: contacts.email })}
+          </div>
+          <article class="map-card">
+            <div class="map-frame" data-map-guard>
+              <iframe class="map-widget" src="${esc(contacts.mapWidgetSrc)}" title="Карта: ${esc(contacts.clinicTitle)}, ${esc(contacts.clinicAddress)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+              <button class="map-guard" type="button" aria-pressed="false">
+                <span class="map-guard-hint">${esc(contacts.mapHint)}</span>
+              </button>
+              <button class="map-lock" type="button" hidden>${esc(contacts.mapLockLabel)}</button>
+            </div>
+            <div class="map-meta">
+              <p class="map-title">${esc(contacts.clinicTitle)}</p>
+              <p class="map-address">${esc(contacts.clinicAddress)}</p>
+              <a class="btn btn-ghost map-open" href="${esc(contacts.mapsHref)}" rel="noopener noreferrer">${esc(contacts.mapOpenLabel)}</a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -459,8 +474,9 @@ const privacyHtml = `<!doctype html>
 
       <h2 id="s6">6. Привлечённые сервисы</h2>
       <p>Сайт размещён на GitHub Pages. При открытии страницы хостинг может записывать IP-адрес и сведения о браузере в технические журналы. Серверы GitHub Pages находятся за пределами Российской Федерации. Это техническая особенность хостинга, а не сбор данных формой сайта.</p>
-      <p>Шрифты Manrope и Cormorant Garamond загружаются с этого же сайта. Google Fonts и других внешних шрифтовых сервисов нет. Счётчиков аналитики нет: нет Яндекс Метрики, Google Analytics и иных систем веб-аналитики. Сайт не ставит cookie для аналитики и рекламы. Встроенных виджетов, карт и плееров нет.</p>
-      <p>Ссылки на MAX, Telegram, WhatsApp, почту и Яндекс Карты открывают эти сервисы только если человек сам переходит по ссылке. WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>
+      <p>Шрифты Manrope и Cormorant Garamond загружаются с этого же сайта. Google Fonts и других внешних шрифтовых сервисов нет. Счётчиков аналитики нет: нет Яндекс Метрики, Google Analytics и иных систем веб-аналитики. Сайт не ставит cookie для аналитики и рекламы. Плееров нет.</p>
+      <p>В разделе «Контакты» встроена карта Яндекса с адресом детской поликлиники. При открытии страницы браузер запрашивает виджет у Яндекса. Яндекс может получить IP-адрес и сведения о браузере и установить свои cookie по своим правилам. Сайт эти данные не сохраняет. Чтобы сдвинуть карту или изменить масштаб, нужно нажать на неё. Адрес также можно открыть ссылкой «Открыть в Яндекс Картах».</p>
+      <p>Ссылки на MAX, Telegram, WhatsApp и почту открывают эти сервисы только если человек сам переходит по ссылке. WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>
 
       <h2 id="s7">7. Сроки хранения</h2>
       <p>Сайт не хранит персональные данные посетителей. Технические журналы хостинга хранятся по правилам GitHub Pages.</p>

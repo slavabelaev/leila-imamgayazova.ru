@@ -250,6 +250,35 @@ if (carousel) {
   });
 }
 
+const mapFrame = document.querySelector("[data-map-guard]");
+if (mapFrame) {
+  const guard = mapFrame.querySelector(".map-guard");
+  const lock = mapFrame.querySelector(".map-lock");
+  let ignoreScrollUntil = 0;
+  const setMapActive = (active) => {
+    mapFrame.classList.toggle("is-active", active);
+    if (guard) {
+      guard.hidden = active;
+      guard.setAttribute("aria-pressed", String(active));
+    }
+    if (lock) lock.hidden = !active;
+    if (active) ignoreScrollUntil = Date.now() + 450;
+  };
+  guard?.addEventListener("click", () => setMapActive(true));
+  lock?.addEventListener("click", () => setMapActive(false));
+  document.addEventListener("pointerdown", (event) => {
+    if (!mapFrame.classList.contains("is-active")) return;
+    if (!mapFrame.contains(event.target)) setMapActive(false);
+  });
+  window.addEventListener("scroll", () => {
+    if (Date.now() < ignoreScrollUntil) return;
+    if (mapFrame.classList.contains("is-active")) setMapActive(false);
+  }, { passive: true });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mapFrame.classList.contains("is-active")) setMapActive(false);
+  });
+}
+
 docSheetClose?.addEventListener("click", () => docSheet?.close());
 if (docSheet) bindBackdrop(docSheet);
 docSheet?.addEventListener("close", () => {

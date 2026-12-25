@@ -55,9 +55,15 @@
     "whatsappLegal": "WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ",
     "email": "imamghaiazova63@mail.ru",
     "emailHref": "mailto:imamghaiazova63@mail.ru",
+    "clinicTitle": "Детская поликлиника ГБУЗ РБ «Благовещенская ЦРБ»",
+    "clinicAddress": "453431, Республика Башкортостан, г. Благовещенск, ул. Комарова, д. 2",
     "addressLabel": "Адрес",
     "address": "Детская поликлиника ГБУЗ РБ «Благовещенская ЦРБ» · 453431, Республика Башкортостан, г. Благовещенск, ул. Комарова, д. 2",
-    "mapsHref": "https://yandex.ru/maps/?text=%D0%A0%D0%B5%D1%81%D0%BF%D1%83%D0%B1%D0%BB%D0%B8%D0%BA%D0%B0%20%D0%91%D0%B0%D1%88%D0%BA%D0%BE%D1%80%D1%82%D0%BE%D1%81%D1%82%D0%B0%D0%BD%2C%20%D0%B3.%20%D0%91%D0%BB%D0%B0%D0%B3%D0%BE%D0%B2%D0%B5%D1%89%D0%B5%D0%BD%D1%81%D0%BA%2C%20%D1%83%D0%BB.%20%D0%9A%D0%BE%D0%BC%D0%B0%D1%80%D0%BE%D0%B2%D0%B0%2C%202"
+    "mapsHref": "https://yandex.ru/maps/?ll=55.947563%2C55.048653&z=16&pt=55.947563%2C55.048653%2Cpm2gnm",
+    "mapWidgetSrc": "https://yandex.ru/map-widget/v1/?ll=55.947563%2C55.048653&z=16&pt=55.947563%2C55.048653%2Cpm2gnm",
+    "mapOpenLabel": "Открыть в Яндекс Картах",
+    "mapHint": "Нажмите, чтобы взаимодействовать с картой",
+    "mapLockLabel": "Закрыть управление"
   },
   "cta": {
     "primary": "Позвонить"
