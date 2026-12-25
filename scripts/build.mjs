@@ -35,7 +35,22 @@ const icons = {
   book: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16V19H4zM12 6.5V19"/></svg>`,
   work: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.2-5 3.2 10 2.2-5H21"/></svg>`,
   eye: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" rx="8.5" ry="5.2"/><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" r="2.2"/></svg>`,
-  pin: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8c-3.3 0-6 2.6-6 5.9 0 4.4 6 12.5 6 12.5s6-8.1 6-12.5c0-3.3-2.7-5.9-6-5.9zm0 8.1a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>`
+  pin: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.8c-3.3 0-6 2.6-6 5.9 0 4.4 6 12.5 6 12.5s6-8.1 6-12.5c0-3.3-2.7-5.9-6-5.9zm0 8.1a2.2 2.2 0 1 1 0-4.4 2.2 2.2 0 0 1 0 4.4z"/></svg>`,
+  handClick: `<svg class="map-tap-icon" viewBox="0 0 24 24" width="52" height="52" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false" aria-hidden="true">
+                    <g class="map-tap-hand">
+                      <path d="M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5"/>
+                      <path d="M11 11.5v-2a1.5 1.5 0 0 1 3 0v2.5"/>
+                      <path d="M14 10.5a1.5 1.5 0 0 1 3 0v1.5"/>
+                      <path d="M17 11.5a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1 -6 6h-2h.208a6 6 0 0 1 -5.012 -2.7l-.196 -.3c-.312 -.479 -1.407 -2.388 -3.286 -5.728a1.5 1.5 0 0 1 .536 -2.022a1.867 1.867 0 0 1 2.28 .28l1.47 1.47"/>
+                    </g>
+                    <g class="map-tap-rays">
+                      <path d="M5 3l-1 -1"/>
+                      <path d="M4 7h-1"/>
+                      <path d="M14 3l1 -1"/>
+                      <path d="M15 6h1"/>
+                    </g>
+                    <circle class="map-tap-ripple" cx="9.5" cy="4.5" r="2.2"/>
+                  </svg>`
 };
 
 function timelineIcon(name) {
@@ -353,10 +368,7 @@ const indexHtml = `<!doctype html>
               <iframe class="map-widget" src="${esc(contacts.mapWidgetSrc)}" title="Карта: ${esc(contacts.clinicTitle)}, ${esc(contacts.clinicAddress)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
               <button class="map-guard" type="button" aria-pressed="false" aria-label="${esc(contacts.mapHint)}">
                 <span class="map-tap" aria-hidden="true">
-                  <span class="map-tap-ripple"></span>
-                  <svg class="map-tap-icon" viewBox="0 0 48 48" focusable="false">
-                    <path fill="currentColor" d="M22.2 8.4c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7v12.1l1.5-.7c.7-.3 1.5-.2 2.1.3l5.3 4.3c.8.6 1.1 1.7.8 2.6l-2.3 7.3c-.4 1.3-1.6 2.2-3 2.2H20.4c-1.1 0-2.1-.5-2.8-1.4l-5.3-6.7c-.8-1-.7-2.4.2-3.3.9-.8 2.2-.8 3.1 0l3.1 2.8V8.4Z"/>
-                  </svg>
+                  ${icons.handClick}
                 </span>
               </button>
               <button class="map-lock" type="button" hidden aria-label="${esc(contacts.mapLockLabel)}">
