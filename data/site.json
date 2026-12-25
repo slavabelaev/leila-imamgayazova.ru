@@ -21,25 +21,69 @@
     "subtitle": "Более 30 лет в офтальмологии, высшая квалификационная категория, знак «Отличник здравоохранения Республики Башкортостан». Приём в детской поликлинике ГБУЗ РБ «Благовещенская ЦРБ» (г. Благовещенск).",
     "carousel": [
       {
+        "webp": "/assets/img/carousel-1.webp",
+        "jpeg": "/assets/img/carousel-1.jpg",
+        "webpSrcset": "/assets/img/carousel-1-480.webp 480w, /assets/img/carousel-1.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-1-480.jpg 480w, /assets/img/carousel-1.jpg 960w",
+        "full": "/assets/img/carousel-1-full.jpg",
+        "desktopJpeg": "/assets/img/carousel-1-square.jpg",
+        "desktopWebp": "/assets/img/carousel-1-square.webp",
+        "desktopJpegSrcset": "/assets/img/carousel-1-square-480.jpg 480w, /assets/img/carousel-1-square.jpg 960w",
+        "desktopWebpSrcset": "/assets/img/carousel-1-square-480.webp 480w, /assets/img/carousel-1-square.webp 960w",
+        "alt": "Врач-офтальмолог Имамгаязова Лейла Аскатовна",
+        "position": "center top"
+      },
+      {
         "webp": "/assets/img/carousel-2.webp",
         "jpeg": "/assets/img/carousel-2.jpg",
-        "alt": "Лейла Имамгаязова у щелевой лампы в кабинете новой детской поликлиники"
+        "webpSrcset": "/assets/img/carousel-2-480.webp 480w, /assets/img/carousel-2.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-2-480.jpg 480w, /assets/img/carousel-2.jpg 960w",
+        "full": "/assets/img/carousel-2-full.jpg",
+        "desktopJpeg": "/assets/img/carousel-2-square.jpg",
+        "desktopWebp": "/assets/img/carousel-2-square.webp",
+        "desktopJpegSrcset": "/assets/img/carousel-2-square-480.jpg 480w, /assets/img/carousel-2-square.jpg 960w",
+        "desktopWebpSrcset": "/assets/img/carousel-2-square-480.webp 480w, /assets/img/carousel-2-square.webp 960w",
+        "alt": "Диагностика на авторефкератометре POTEC",
+        "position": "center top"
       },
       {
         "webp": "/assets/img/carousel-3.webp",
         "jpeg": "/assets/img/carousel-3.jpg",
-        "alt": "Имамгаязова Лейла Аскатовна у кабинета врача-офтальмолога 213",
-        "position": "center 72%"
+        "webpSrcset": "/assets/img/carousel-3-480.webp 480w, /assets/img/carousel-3.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-3-480.jpg 480w, /assets/img/carousel-3.jpg 960w",
+        "full": "/assets/img/carousel-3-full.jpg",
+        "desktopJpeg": "/assets/img/carousel-3-square.jpg",
+        "desktopWebp": "/assets/img/carousel-3-square.webp",
+        "desktopJpegSrcset": "/assets/img/carousel-3-square-480.jpg 480w, /assets/img/carousel-3-square.jpg 960w",
+        "desktopWebpSrcset": "/assets/img/carousel-3-square-480.webp 480w, /assets/img/carousel-3-square.webp 960w",
+        "alt": "Рабочий кабинет детского офтальмолога",
+        "position": "center 18%"
       },
       {
         "webp": "/assets/img/carousel-4.webp",
         "jpeg": "/assets/img/carousel-4.jpg",
-        "alt": "Лейла Имамгаязова у таблицы Сивцева для проверки остроты зрения"
+        "webpSrcset": "/assets/img/carousel-4-480.webp 480w, /assets/img/carousel-4.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-4-480.jpg 480w, /assets/img/carousel-4.jpg 960w",
+        "full": "/assets/img/carousel-4-full.jpg",
+        "desktopJpeg": "/assets/img/carousel-4-square.jpg",
+        "desktopWebp": "/assets/img/carousel-4-square.webp",
+        "desktopJpegSrcset": "/assets/img/carousel-4-square-480.jpg 480w, /assets/img/carousel-4-square.jpg 960w",
+        "desktopWebpSrcset": "/assets/img/carousel-4-square-480.webp 480w, /assets/img/carousel-4-square.webp 960w",
+        "alt": "Имамгаязова Лейла Аскатовна в очках в кабинете детской поликлиники",
+        "position": "center top"
       },
       {
-        "webp": "/assets/img/carousel-1.webp",
-        "jpeg": "/assets/img/carousel-1.jpg",
-        "alt": "Имамгаязова Лейла Аскатовна улыбается в светлом коридоре детской поликлиники"
+        "webp": "/assets/img/carousel-5.webp",
+        "jpeg": "/assets/img/carousel-5.jpg",
+        "webpSrcset": "/assets/img/carousel-5-480.webp 480w, /assets/img/carousel-5.webp 960w",
+        "jpegSrcset": "/assets/img/carousel-5-480.jpg 480w, /assets/img/carousel-5.jpg 960w",
+        "full": "/assets/img/carousel-5-full.jpg",
+        "desktopJpeg": "/assets/img/carousel-5-square.jpg",
+        "desktopWebp": "/assets/img/carousel-5-square.webp",
+        "desktopJpegSrcset": "/assets/img/carousel-5-square-480.jpg 480w, /assets/img/carousel-5-square.jpg 960w",
+        "desktopWebpSrcset": "/assets/img/carousel-5-square-480.webp 480w, /assets/img/carousel-5-square.webp 960w",
+        "alt": "Приём в детской поликлинике Благовещенской ЦРБ",
+        "position": "center top"
       }
     ]
   },
