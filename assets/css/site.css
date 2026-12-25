@@ -188,8 +188,10 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .library-slider .slider-track::-webkit-scrollbar { height: 0; display: none; }
 
 .doc-caption { margin: -0.15rem 0 1rem; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+#documents, #documents .wrap, .doc-track { background: transparent; }
 .doc-track { display: flex; gap: 0.75rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; padding: 0.15rem 0 0.55rem; scrollbar-width: thin; scrollbar-color: rgba(27, 91, 74, 0.28) transparent; }
-.doc-track::-webkit-scrollbar { height: 6px; }
+.doc-track::-webkit-scrollbar { height: 6px; background: transparent; }
+.doc-track::-webkit-scrollbar-track { background: transparent; }
 .doc-track::-webkit-scrollbar-thumb { background: rgba(27, 91, 74, 0.28); border-radius: 99px; }
 .doc-item { flex: 0 0 85%; width: 85%; box-sizing: border-box; display: flex; gap: 0.75rem; align-items: flex-start; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 0.9rem 0.95rem 1rem; font: inherit; color: inherit; text-align: left; cursor: pointer; box-shadow: var(--shadow); }
 .doc-copy { min-width: 0; display: grid; gap: 0.15rem; }
@@ -280,6 +282,10 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .contact-copy { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.15rem; }
 .contact-copy span { color: var(--muted); font-size: 0.85rem; }
 .contact-card strong { font-weight: 700; overflow-wrap: anywhere; }
+@media (max-width: 420px) {
+  .contact-card { gap: 0.55rem; padding: 0.8rem 0.65rem 0.8rem 0.75rem; }
+  .contact-card strong { font-size: clamp(0.82rem, 3.6vw, 1.02rem); white-space: nowrap; overflow-wrap: normal; }
+}
 .contact-arrow { flex: none; width: 18px; height: 18px; margin-left: auto; color: #8a978f; transition: transform 0.2s ease, color 0.2s ease; }
 .contact-card:hover, .contact-card:focus-visible { border-color: #c9d8d2; }
 .contact-card:hover .contact-arrow, .contact-card:focus-visible .contact-arrow { color: var(--brand); }

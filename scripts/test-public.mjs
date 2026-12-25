@@ -44,7 +44,9 @@ ok(index.includes("https://bash.news/bst/respublika-live/136775-radii-xabirov-re
 ok(css.includes("padding-bottom: calc(5.5rem + env(safe-area-inset-bottom))"), "mobile footer clears dock");
 ok(css.includes(".contacts-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);"), "desktop contacts two-column map layout");
 ok(css.includes("pointer-events: none") && js.includes("data-map-guard") && js.includes("setMapActive"), "map guard locks iframe until click");
-ok(index.indexOf("carousel-3.jpg") < index.indexOf("carousel-1.jpg"), "cabinet portrait is first carousel slide");
+ok(index.indexOf("carousel-2.jpg") < index.indexOf("carousel-3.jpg") && index.indexOf("carousel-3.jpg") < index.indexOf("carousel-4.jpg") && index.indexOf("carousel-4.jpg") < index.indexOf("carousel-1.jpg"), "slit-lamp photo is first carousel slide");
+ok(css.includes("#documents, #documents .wrap, .doc-track { background: transparent; }"), "documents track uses transparent background");
+ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#E66C12"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
 ok(index.includes(data.documents.caption), "documents caption");
