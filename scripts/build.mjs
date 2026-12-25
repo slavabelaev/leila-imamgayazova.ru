@@ -27,8 +27,17 @@ const icons = {
   warn: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2.6 2.4 20.4a1.4 1.4 0 0 0 1.2 2.1h16.8a1.4 1.4 0 0 0 1.2-2.1L12 2.6zM11 9.2h2v5.3h-2V9.2zm0 6.5h2V18h-2v-2.3z"/></svg>`,
   doc: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="6" y="3" width="12" height="18" rx="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h6M9 16h4"/></svg>`,
   award: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="8" r="4"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5 8 21l4-2 4 2-1-8.5"/></svg>`,
-  shield: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v6c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6z"/></svg>`
+  shield: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v6c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6z"/></svg>`,
+  phone: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.1 3.4c.45-.45 1.14-.58 1.72-.32l2.05.92c.58.26.94.84.9 1.47l-.2 2.55c-.04.5-.34.94-.8 1.16l-1.2.58a12.4 12.4 0 0 0 5.77 5.77l.58-1.2c.22-.46.66-.76 1.16-.8l2.55-.2c.63-.04 1.21.32 1.47.9l.92 2.05c.26.58.13 1.27-.32 1.72l-1.28 1.28c-.5.5-1.22.72-1.92.58A16.7 16.7 0 0 1 4.14 6.6c-.14-.7.08-1.42.58-1.92L7.1 3.4z"/></svg>`
 };
+
+function contactIcon(kind, icon) {
+  return `<span class="contact-icon contact-icon-${kind}" aria-hidden="true">${icon}</span>`;
+}
+
+function contactCopy(label) {
+  return `<span class="contact-copy"><span>${esc(label)}</span><strong>${esc(contacts.phone)}</strong></span>`;
+}
 
 function ctaRow() {
   const c = data.contacts;
@@ -235,11 +244,11 @@ const indexHtml = `<!doctype html>
       <div class="wrap">
         <h2>Контакты</h2>
         <div class="contact-cards">
-          <a class="contact-card" href="${esc(contacts.phoneHref)}"><span>Телефон</span><strong>${esc(contacts.phone)}</strong></a>
-          <a class="contact-card" href="${esc(contacts.maxHref)}" rel="noopener noreferrer"><span>MAX</span><strong>${esc(contacts.phone)}</strong></a>
-          <a class="contact-card" href="${esc(contacts.telegramHref)}" rel="noopener noreferrer"><span>Telegram</span><strong>${esc(contacts.phone)}</strong></a>
+          <a class="contact-card" href="${esc(contacts.phoneHref)}">${contactIcon("phone", icons.phone)}${contactCopy("Телефон")}</a>
+          <a class="contact-card" href="${esc(contacts.maxHref)}" rel="noopener noreferrer">${contactIcon("max", icons.max)}${contactCopy("MAX")}</a>
+          <a class="contact-card" href="${esc(contacts.telegramHref)}" rel="noopener noreferrer">${contactIcon("tg", icons.telegram)}${contactCopy("Telegram")}</a>
           <div class="contact-card contact-card-wa">
-            <a href="${esc(contacts.whatsappHref)}" rel="noopener noreferrer"><span>WhatsApp</span><strong>${esc(contacts.phone)}</strong></a>
+            <a href="${esc(contacts.whatsappHref)}" rel="noopener noreferrer">${contactIcon("wa", icons.whatsapp)}${contactCopy("WhatsApp")}</a>
             <span class="meta-warn-wrap">
               <button type="button" class="meta-warn" data-meta-warn aria-label="Предупреждение о Meta" aria-describedby="meta-note" aria-expanded="false">${icons.warn}</button>
               <p class="meta-tip" id="meta-note" role="tooltip" hidden>${esc(contacts.whatsappLegal)}</p>

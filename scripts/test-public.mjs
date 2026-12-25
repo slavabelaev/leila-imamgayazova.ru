@@ -44,6 +44,8 @@ ok(index.includes('theme-color" content="#1B5B4A"'), "emerald theme color");
 ok(index.includes("doc-item-award"), "award card");
 ok(index.includes("doc-item-live"), "accreditation card");
 ok(index.includes("media-list"), "media list");
+ok(index.includes("contact-icon-phone") && index.includes("contact-icon-max") && index.includes("contact-icon-tg") && index.includes("contact-icon-wa"), "contact icons");
+ok(index.includes('class="meta-warn"') && index.includes('data-meta-warn'), "whatsapp warning stays outside the link");
 
 for (const item of data.services.items) ok(index.includes(item), `service: ${item}`);
 for (const item of data.documents.items) ok(index.includes(item.title), `document: ${item.title}`);
