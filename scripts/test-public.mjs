@@ -50,7 +50,7 @@ ok(css.includes("#documents, #documents .wrap, .doc-track { background: transpar
 ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#E66C12"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
-ok(index.includes(data.documents.caption), "documents caption");
+ok(index.includes(data.documents.caption) && css.includes(".doc-caption { margin: 1.25rem 0 1rem;"), "documents caption with space under the cards");
 ok(index.includes(data.footer.copy), "footer copy");
 ok(index.includes("/privacy.html"), "privacy link");
 ok(!index.includes("<form"), "no forms");
