@@ -35,6 +35,14 @@ ok(robots.includes("https://leila-imamgayazova.ru/sitemap.xml"), "robots sitemap
 ok(sitemap.includes("https://leila-imamgayazova.ru/privacy.html"), "sitemap privacy");
 ok(data.services.items.length === 6, "six services");
 ok(data.documents.items.length === 9, "nine documents");
+ok(data.person.carousel.length === 4, "four carousel slides");
+ok(index.includes("data-carousel"), "hero carousel");
+ok(index.includes("carousel-1.jpg") && index.includes("carousel-4.jpg"), "carousel images");
+ok(!index.includes("media-photos"), "no duplicate media gallery");
+ok(!index.includes("hero-photo"), "no single hero photo");
+ok(index.includes('theme-color" content="#1B5B4A"'), "emerald theme color");
+ok(index.includes("doc-item-award"), "award card");
+ok(index.includes("doc-item-live"), "accreditation card");
 
 for (const item of data.services.items) ok(index.includes(item), `service: ${item}`);
 for (const item of data.documents.items) ok(index.includes(item.title), `document: ${item.title}`);

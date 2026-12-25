@@ -212,6 +212,55 @@ if (metaWarn && metaNote) {
   }, true);
 }
 
+const carousel = document.querySelector("[data-carousel]");
+if (carousel) {
+  const track = carousel.querySelector(".hero-carousel-track");
+  const slides = [...carousel.querySelectorAll(".hero-slide")];
+  const dots = [...carousel.querySelectorAll(".hero-carousel-dots button")];
+  const prev = carousel.querySelector("[data-prev]");
+  const next = carousel.querySelector("[data-next]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const indexNow = () => {
+    const width = track.clientWidth || 1;
+    return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / width)));
+  };
+  const sync = (index = indexNow()) => {
+    dots.forEach((dot, i) => {
+      if (i === index) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+  const go = (index) => {
+    const nextIndex = (index + slides.length) % slides.length;
+    track.scrollTo({ left: nextIndex * track.clientWidth, behavior: reducedMotion ? "auto" : "smooth" });
+    sync(nextIndex);
+  };
+  prev?.addEventListener("click", () => go(indexNow() - 1));
+  next?.addEventListener("click", () => go(indexNow() + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => go(i)));
+  track.addEventListener("scroll", () => sync(), { passive: true });
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      go(indexNow() + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      go(indexNow() - 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      go(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      go(slides.length - 1);
+    }
+  });
+  window.addEventListener("resize", () => {
+    const index = indexNow();
+    track.scrollTo({ left: index * track.clientWidth, behavior: "auto" });
+    sync(index);
+  });
+}
+
 docSheetClose?.addEventListener("click", () => docSheet?.close());
 if (docSheet) bindBackdrop(docSheet);
 docSheet?.addEventListener("close", () => {

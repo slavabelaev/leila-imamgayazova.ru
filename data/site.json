@@ -19,15 +19,28 @@
     "jobTitle": "Врач-офтальмолог",
     "eyebrow": "Благовещенск · Дети и подростки",
     "subtitle": "Более 30 лет в офтальмологии, высшая квалификационная категория, знак «Отличник здравоохранения Республики Башкортостан». Приём в детской поликлинике ГБУЗ РБ «Благовещенская ЦРБ» (г. Благовещенск).",
-    "photoAlt": "Имамгаязова Лейла Аскатовна в белом медицинском халате у кабинета врача-офтальмолога 213",
-    "photoHero": "/assets/img/hero.webp",
-    "photoHeroJpeg": "/assets/img/hero.jpg",
-    "photoHeroSmall": "/assets/img/hero-720.webp",
-    "photoHeroSmallJpeg": "/assets/img/hero-720.jpg",
-    "photoWidth": 1100,
-    "photoHeight": 1135,
-    "photoSmallWidth": 720,
-    "photoSmallHeight": 743
+    "carousel": [
+      {
+        "webp": "/assets/img/carousel-1.webp",
+        "jpeg": "/assets/img/carousel-1.jpg",
+        "alt": "Имамгаязова Лейла Аскатовна улыбается в светлом коридоре детской поликлиники"
+      },
+      {
+        "webp": "/assets/img/carousel-2.webp",
+        "jpeg": "/assets/img/carousel-2.jpg",
+        "alt": "Лейла Имамгаязова у щелевой лампы в кабинете новой детской поликлиники"
+      },
+      {
+        "webp": "/assets/img/carousel-3.webp",
+        "jpeg": "/assets/img/carousel-3.jpg",
+        "alt": "Имамгаязова Лейла Аскатовна у кабинета врача-офтальмолога 213"
+      },
+      {
+        "webp": "/assets/img/carousel-4.webp",
+        "jpeg": "/assets/img/carousel-4.jpg",
+        "alt": "Лейла Имамгаязова у таблицы Сивцева для проверки остроты зрения"
+      }
+    ]
   },
   "contacts": {
     "phone": "+7 917 474-20-32",
@@ -125,6 +138,7 @@
         "type": "Награда",
         "title": "Знак «Отличник здравоохранения Республики Башкортостан»",
         "year": "2020",
+        "badge": "Отличник здравоохранения",
         "highlight": true,
         "org": "Республика Башкортостан",
         "period": "2020",
@@ -221,24 +235,6 @@
         "source": "Республика LIVE",
         "date": "2026",
         "text": "Выпуск о новой детской поликлинике в Благовещенске, где Лейла Имамгаязова рассказала о новом оборудовании для проверки зрения."
-      }
-    ],
-    "photos": [
-      {
-        "webp": "/assets/img/slit-lamp.webp",
-        "jpeg": "/assets/img/slit-lamp.jpg",
-        "width": 900,
-        "height": 1100,
-        "alt": "Лейла Имамгаязова у щелевой лампы в кабинете новой детской поликлиники",
-        "caption": "Кабинет в новой детской поликлинике"
-      },
-      {
-        "webp": "/assets/img/classic-chart.webp",
-        "jpeg": "/assets/img/classic-chart.jpg",
-        "width": 1200,
-        "height": 816,
-        "alt": "Лейла Имамгаязова у таблицы Сивцева для проверки остроты зрения",
-        "caption": "Проверка остроты зрения по таблице Сивцева"
       }
     ]
   },

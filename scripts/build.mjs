@@ -52,10 +52,10 @@ function docIcon(item) {
 }
 
 function docCard(item) {
-  const live = item.highlight ? " doc-item-live" : "";
+  const tone = item.id === "award-2020" ? " doc-item-award" : item.highlight ? " doc-item-live" : "";
   const year = item.year ? `<span class="doc-year">${esc(item.year)}</span>` : "";
   const badge = item.badge ? `<span class="doc-badge">${esc(item.badge)}</span>` : "";
-  return `<button class="doc-item${live}" type="button" data-document aria-haspopup="dialog" aria-controls="doc-sheet" data-type="${esc(item.type)}" data-full-title="${esc(item.title)}" data-org="${esc(item.org || "")}" data-city="${esc(item.city || "")}" data-period="${esc(item.period || item.year || "")}" data-hours="${esc(item.hours || "")}" data-description="${esc(item.description || "")}">
+  return `<button class="doc-item${tone}" type="button" data-document aria-haspopup="dialog" aria-controls="doc-sheet" data-type="${esc(item.type)}" data-full-title="${esc(item.title)}" data-org="${esc(item.org || "")}" data-city="${esc(item.city || "")}" data-period="${esc(item.period || item.year || "")}" data-hours="${esc(item.hours || "")}" data-description="${esc(item.description || "")}">
       <span class="doc-icon">${docIcon(item)}</span>
       <span class="doc-copy">
         <span class="doc-type">${esc(item.type)}</span>
@@ -112,10 +112,13 @@ const mediaItems = data.media.items.map((item) => {
       </article>`;
 }).join("");
 
-const mediaPhotos = data.media.photos.map((photo) => `<figure>
-        ${picture({ ...photo, className: "", extra: 'loading="lazy" decoding="async"' })}
-        <figcaption>${esc(photo.caption)}</figcaption>
-      </figure>`).join("");
+const carouselSlides = person.carousel.map((slide, index) => {
+  const loading = index === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+  return `<figure class="hero-slide" id="hero-slide-${index + 1}">
+            ${picture({ ...slide, width: 1200, height: 900, className: "", extra: loading })}
+          </figure>`;
+}).join("");
+const carouselDots = person.carousel.map((_, index) => `<button type="button" aria-label="Фото ${index + 1}" aria-controls="hero-slide-${index + 1}"${index === 0 ? ' aria-current="true"' : ""}></button>`).join("");
 
 const indexHtml = `<!doctype html>
 <html lang="ru">
@@ -126,7 +129,7 @@ const indexHtml = `<!doctype html>
   <title>${esc(site.title)}</title>
   <meta name="description" content="${esc(site.description)}">
   <link rel="canonical" href="${esc(site.url)}/">
-  <meta name="theme-color" content="#0b3a5b">
+  <meta name="theme-color" content="#1B5B4A">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="${esc(site.title)}">
@@ -167,10 +170,20 @@ const indexHtml = `<!doctype html>
           <p class="headline">${esc(person.role)}</p>
           <p class="practice">${esc(person.subtitle)}</p>
         </div>
-        <picture>
-          <source type="image/webp" srcset="${esc(person.photoHeroSmall)} 720w, ${esc(person.photoHero)} 1100w" sizes="(max-width: 899px) 112px, 380px">
-          <img class="hero-photo" src="${esc(person.photoHeroSmallJpeg)}" srcset="${esc(person.photoHeroSmallJpeg)} 720w, ${esc(person.photoHeroJpeg)} 1100w" sizes="(max-width: 899px) 112px, 380px" width="${person.photoSmallWidth}" height="${person.photoSmallHeight}" alt="${esc(person.photoAlt)}" fetchpriority="high" decoding="async">
-        </picture>
+        <div class="hero-carousel" data-carousel>
+          <div class="hero-carousel-viewport">
+            <div class="hero-carousel-track" tabindex="0" role="region" aria-roledescription="карусель" aria-label="Фотографии врача">
+              ${carouselSlides}
+            </div>
+            <button class="hero-carousel-btn" type="button" data-prev aria-label="Предыдущее фото">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg>
+            </button>
+            <button class="hero-carousel-btn" type="button" data-next aria-label="Следующее фото">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+            </button>
+          </div>
+          <div class="hero-carousel-dots">${carouselDots}</div>
+        </div>
         <div class="hero-actions cta-row">
           ${ctaRow()}
         </div>
@@ -215,7 +228,6 @@ const indexHtml = `<!doctype html>
         <p class="kicker">${esc(data.media.kicker)}</p>
         <h2>${esc(data.media.title)}</h2>
         <div class="media-list">${mediaItems}</div>
-        <div class="media-photos">${mediaPhotos}</div>
       </div>
     </section>
 
