@@ -28,11 +28,12 @@ ok((index.match(/icon-btn-mail/g) || []).length === 2, "email icon in hero and d
 ok(index.includes("contact-icon-mail") && index.includes("Почта"), "email contact card");
 ok((index.match(/class="contact-arrow"/g) || []).length === 5, "arrows on all contact cards");
 ok(index.includes("ул. Комарова, д. 2") && index.includes("Детская поликлиника ГБУЗ РБ «Благовещенская ЦРБ»"), "clinic address under map");
-ok(index.includes('class="map-card"') && index.includes("https://yandex.ru/map-widget/v1/?ll=55.947563%2C55.048653&amp;z=16&amp;pt=55.947563%2C55.048653%2Cpm2gnm") && !index.includes("Открыть в Яндекс Картах") && !index.includes("map-open"), "map widget card without maps button");
+ok(index.includes('class="map-card"') && index.includes("https://yandex.ru/map-widget/v1/?ll=55.947274%2C55.048077&amp;z=16&amp;pt=55.947274%2C55.048077%2Cpm2gnm") && !index.includes("55.947563") && !index.includes("55.048653") && !index.includes("Открыть в Яндекс Картах") && !index.includes("map-open"), "map widget card without maps button");
 ok(index.includes("data-map-guard") && index.includes('aria-label="Нажмите, чтобы взаимодействовать с картой"') && index.includes("map-tap-icon") && index.includes('aria-label="Закрыть управление"'), "map touch guard");
 ok(index.includes('viewBox="0 0 24 24"') && index.includes('stroke="#fff"') && index.includes('stroke-width="1.8"') && index.includes("M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5") && index.includes("M5 3l-1 -1") && index.includes('cx="9.5"') && index.includes('cy="4.5"') && !index.includes("M22.2 8.4c0-1.5"), "outline hand-click map icon");
 ok(!index.includes("map-guard-hint") && !index.includes(">Нажмите, чтобы взаимодействовать с картой<"), "no map hint pill");
 ok(css.includes("rgba(14, 30, 25, 0.24)") && css.includes("width: 52px; height: 52px") && css.includes("drop-shadow(0 3px 10px rgba(0,0,0,0.45))") && css.includes("map-tap-press") && css.includes("map-tap-ripple") && css.includes("map-tap-rays") && css.includes("prefers-reduced-motion: reduce") && !css.includes("rgba(14, 30, 25, 0.18)") && !css.includes("rgba(14, 30, 25, 0.46)"), "map scrim and tap animation without icon badge");
+ok(css.includes(".map-lock { position: absolute; top: 12px; left: 12px;"), "map lock sits at the top-left");
 ok(!index.includes("contact-icon-map"), "no plain address contact card");
 ok(index.includes('class="services"') && index.includes("Приём детей и подростков") && index.includes("Профилактика и аппаратное лечение") && index.includes("современном оборудовании детской поликлиники"), "care summary cards");
 ok(index.includes('id="visit"') && index.includes("Как проходит приём") && index.includes('class="steps"'), "visit section");
@@ -44,10 +45,12 @@ ok(index.includes("https://bash.news/bst/respublika-live/136775-radii-xabirov-re
 ok(css.includes("padding-bottom: calc(5.5rem + env(safe-area-inset-bottom))"), "mobile footer clears dock");
 ok(css.includes(".contacts-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);"), "desktop contacts two-column map layout");
 ok(css.includes("pointer-events: none") && js.includes("data-map-guard") && js.includes("setMapActive"), "map guard locks iframe until click");
-ok(index.indexOf("carousel-3.jpg") < index.indexOf("carousel-1.jpg"), "cabinet portrait is first carousel slide");
+ok(index.indexOf("carousel-2.jpg") < index.indexOf("carousel-3.jpg") && index.indexOf("carousel-3.jpg") < index.indexOf("carousel-4.jpg") && index.indexOf("carousel-4.jpg") < index.indexOf("carousel-1.jpg"), "slit-lamp photo is first carousel slide");
+ok(css.includes("#documents, #documents .wrap, .doc-track { background: transparent; }"), "documents track uses transparent background");
+ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#E66C12"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
-ok(index.includes(data.documents.caption), "documents caption");
+ok(index.includes(data.documents.caption) && css.includes(".doc-caption { margin: 1.25rem 0 1rem;"), "documents caption with space under the cards");
 ok(index.includes(data.footer.copy), "footer copy");
 ok(index.includes("/privacy.html"), "privacy link");
 ok(!index.includes("<form"), "no forms");
@@ -71,7 +74,7 @@ ok(index.includes("carousel-1.jpg") && index.includes("carousel-4.jpg"), "carous
 ok(!index.includes("media-photos"), "no duplicate media gallery");
 ok(!index.includes("hero-photo"), "no single hero photo");
 ok(index.includes('theme-color" content="#1B5B4A"'), "emerald theme color");
-ok(index.includes("doc-item-award"), "award card");
+ok(index.includes("doc-item-award") && !index.includes("Отличник здравоохранения</span>"), "award card without redundant badge");
 ok(index.includes("doc-item-live"), "accreditation card");
 ok(index.includes("media-list"), "media list");
 ok(index.includes("contact-icon-phone") && index.includes("contact-icon-max") && index.includes("contact-icon-tg") && index.includes("contact-icon-wa") && index.includes("contact-icon-mail"), "contact icons");
@@ -79,7 +82,7 @@ ok(privacy.includes("встроена карта Яндекса") && !privacy.in
 ok(!index.includes("meta-warn") && !index.includes("meta-tip") && !css.includes("meta-warn") && !js.includes("meta-warn"), "whatsapp card has no meta warning");
 ok(!index.includes("legal-note"), "no legal-note warning");
 ok(index.includes('id="about"') && index.includes("Обо мне") && index.includes("about-lead") && index.includes("about-work"), "about section");
-ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку"), "library section");
+ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку, чтобы открыть описание.") && index.includes(data.library.lede), "library section");
 ok(index.includes('class="path-single"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
 ok(!index.includes("exp-cols"), "no two-column experience list");
 ok(index.includes('class="folds"') && index.includes('details class="fold study"') && index.includes("study-title") && index.includes("fold-icon"), "service accordions");
