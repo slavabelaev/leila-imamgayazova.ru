@@ -81,7 +81,7 @@ ok(privacy.includes("встроена карта Яндекса") && !privacy.in
 ok(!index.includes("meta-warn") && !index.includes("meta-tip") && !css.includes("meta-warn") && !js.includes("meta-warn"), "whatsapp card has no meta warning");
 ok(!index.includes("legal-note"), "no legal-note warning");
 ok(index.includes('id="about"') && index.includes("Обо мне") && index.includes("about-lead") && index.includes("about-work"), "about section");
-ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку"), "library section");
+ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку, чтобы открыть описание.") && index.includes(data.library.lede), "library section");
 ok(index.includes('class="path-single"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
 ok(!index.includes("exp-cols"), "no two-column experience list");
 ok(index.includes('class="folds"') && index.includes('details class="fold study"') && index.includes("study-title") && index.includes("fold-icon"), "service accordions");
