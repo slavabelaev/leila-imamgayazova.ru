@@ -1,0 +1,9 @@
+{
+  "name": "leila-imamgayazova",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/test-public.mjs && node scripts/check-privacy.mjs"
+  }
+}

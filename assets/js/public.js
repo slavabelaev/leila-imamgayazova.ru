@@ -1,0 +1,271 @@
+const nav = document.querySelector(".nav");
+const menuButton = document.querySelector("[data-menu]");
+function setMenu(open) {
+  if (!nav || !menuButton) return;
+  nav.classList.toggle("is-open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+}
+menuButton?.addEventListener("click", () => {
+  setMenu(menuButton.getAttribute("aria-expanded") !== "true");
+});
+nav?.querySelectorAll("a").forEach((link) => {
+  link.addEventListener("click", () => setMenu(false));
+});
+
+const heroActions = document.querySelector("#hero .hero-actions");
+const dock = document.querySelector(".dock");
+if (heroActions && dock && "IntersectionObserver" in window) {
+  const navBar = document.querySelector(".nav");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.body.classList.add("dock-controlled");
+  dock.classList.add("dock-instant");
+  const headerOffset = () => (navBar ? Math.ceil(navBar.getBoundingClientRect().height) : 0);
+  const syncDockSpace = () => {
+    const shown = !dock.classList.contains("is-hidden") && getComputedStyle(dock).display !== "none";
+    document.documentElement.style.setProperty("--dock", shown ? `${dock.offsetHeight}px` : "0px");
+  };
+  const applyDock = (heroVisible) => {
+    dock.classList.toggle("is-hidden", heroVisible);
+    dock.setAttribute("aria-hidden", heroVisible ? "true" : "false");
+    dock.toggleAttribute("inert", heroVisible);
+    document.body.classList.toggle("dock-on", !heroVisible);
+    document.documentElement.classList.toggle("dock-off", heroVisible);
+    syncDockSpace();
+  };
+  window.addEventListener("resize", syncDockSpace);
+  const heroVisibleNow = () => {
+    const rect = heroActions.getBoundingClientRect();
+    return rect.bottom > headerOffset() && rect.top < window.innerHeight && rect.right > 0 && rect.left < window.innerWidth;
+  };
+  applyDock(heroVisibleNow());
+  const observer = new IntersectionObserver(([entry]) => {
+    applyDock(entry.isIntersecting);
+  }, { threshold: 0, rootMargin: `-${headerOffset()}px 0px 0px 0px` });
+  observer.observe(heroActions);
+  if (!reducedMotion) requestAnimationFrame(() => dock.classList.remove("dock-instant"));
+}
+
+function outsidePanel(event, panel) {
+  const rect = panel.getBoundingClientRect();
+  return event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom;
+}
+
+function bindBackdrop(dialog) {
+  const panel = dialog.querySelector(".sheet-panel");
+  let downOutside = false;
+  dialog.addEventListener("pointerdown", (event) => {
+    downOutside = outsidePanel(event, panel);
+  });
+  dialog.addEventListener("pointerup", (event) => {
+    const upOutside = outsidePanel(event, panel);
+    if (downOutside && upOutside && dialog.open) {
+      const stopClick = (clickEvent) => {
+        clickEvent.preventDefault();
+        clickEvent.stopPropagation();
+        document.removeEventListener("click", stopClick, true);
+      };
+      document.addEventListener("click", stopClick, true);
+      dialog.close();
+    }
+    downOutside = false;
+  });
+  dialog.addEventListener("pointercancel", () => {
+    downOutside = false;
+  });
+}
+
+const docSheet = document.getElementById("doc-sheet");
+const docSheetClose = document.getElementById("doc-sheet-close");
+let docOpener = null;
+
+function setFact(id, value) {
+  const node = document.getElementById(id);
+  if (!node) return;
+  node.textContent = value;
+  node.parentElement.hidden = !value;
+}
+
+function fillDocSheet(button) {
+  const text = (name) => button.dataset[name] || "";
+  document.getElementById("doc-sheet-type").textContent = text("type");
+  document.getElementById("doc-sheet-title").textContent = text("fullTitle");
+  setFact("doc-sheet-org", text("org"));
+  setFact("doc-sheet-city", text("city"));
+  setFact("doc-sheet-period", text("period"));
+  setFact("doc-sheet-hours", text("hours"));
+  document.getElementById("doc-sheet-text").textContent = text("description");
+}
+
+function openDocSheet(button) {
+  if (!docSheet) return;
+  docOpener = button;
+  fillDocSheet(button);
+  document.documentElement.classList.add("doc-open");
+  if (!docSheet.open) docSheet.showModal();
+  document.getElementById("doc-sheet-title")?.focus({ preventScroll: true });
+}
+
+document.querySelectorAll("[data-document]").forEach((button) => {
+  let startX = 0;
+  let startY = 0;
+  let dragged = false;
+  button.addEventListener("pointerdown", (event) => {
+    startX = event.clientX;
+    startY = event.clientY;
+    dragged = false;
+  });
+  button.addEventListener("pointermove", (event) => {
+    if (Math.hypot(event.clientX - startX, event.clientY - startY) > 10) dragged = true;
+  });
+  button.addEventListener("click", () => {
+    if (dragged) {
+      dragged = false;
+      return;
+    }
+    openDocSheet(button);
+  });
+});
+
+const metaWarn = document.querySelector("[data-meta-warn]");
+const metaNote = document.getElementById("meta-note");
+if (metaWarn && metaNote) {
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  let hover = false;
+  let focus = false;
+  let pinned = false;
+  let dismissed = false;
+  const placeTip = () => {
+    const btn = metaWarn.getBoundingClientRect();
+    const margin = 8;
+    const gap = 10;
+    metaNote.style.left = "0px";
+    metaNote.style.top = "0px";
+    const width = metaNote.offsetWidth;
+    const height = metaNote.offsetHeight;
+    const side = btn.top - height - gap < margin ? "below" : "above";
+    let left = btn.right - width;
+    left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
+    const top = side === "above" ? btn.top - height - gap : btn.bottom + gap;
+    const wrap = metaWarn.parentElement.getBoundingClientRect();
+    metaNote.style.left = `${left - wrap.left}px`;
+    metaNote.style.top = `${top - wrap.top}px`;
+    metaNote.dataset.side = side;
+    const arrow = btn.left + btn.width / 2 - left;
+    metaNote.style.setProperty("--arrow", `${Math.max(14, Math.min(arrow, width - 14))}px`);
+  };
+  const syncTip = () => {
+    const open = !dismissed && (pinned || hover || focus);
+    metaWarn.setAttribute("aria-expanded", String(open));
+    metaNote.hidden = !open;
+    if (open) placeTip();
+  };
+  if (finePointer) {
+    metaWarn.addEventListener("pointerenter", () => {
+      hover = true;
+      dismissed = false;
+      syncTip();
+    });
+    metaWarn.addEventListener("pointerleave", () => {
+      hover = false;
+      syncTip();
+    });
+    metaWarn.addEventListener("focus", () => {
+      focus = true;
+      dismissed = false;
+      syncTip();
+    });
+    metaWarn.addEventListener("blur", () => {
+      focus = false;
+      dismissed = false;
+      syncTip();
+    });
+  }
+  metaWarn.addEventListener("click", (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (finePointer) return;
+    pinned = !pinned;
+    dismissed = false;
+    syncTip();
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (metaNote.hidden) return;
+    if (metaWarn.contains(event.target) || metaNote.contains(event.target)) return;
+    pinned = false;
+    hover = false;
+    dismissed = true;
+    syncTip();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || metaNote.hidden) return;
+    pinned = false;
+    hover = false;
+    dismissed = true;
+    syncTip();
+  });
+  window.addEventListener("resize", () => {
+    if (!metaNote.hidden) placeTip();
+  });
+  window.addEventListener("scroll", () => {
+    if (!metaNote.hidden) placeTip();
+  }, true);
+}
+
+const carousel = document.querySelector("[data-carousel]");
+if (carousel) {
+  const track = carousel.querySelector(".hero-carousel-track");
+  const slides = [...carousel.querySelectorAll(".hero-slide")];
+  const dots = [...carousel.querySelectorAll(".hero-carousel-dots button")];
+  const prev = carousel.querySelector("[data-prev]");
+  const next = carousel.querySelector("[data-next]");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const indexNow = () => {
+    const width = track.clientWidth || 1;
+    return Math.max(0, Math.min(slides.length - 1, Math.round(track.scrollLeft / width)));
+  };
+  const sync = (index = indexNow()) => {
+    dots.forEach((dot, i) => {
+      if (i === index) dot.setAttribute("aria-current", "true");
+      else dot.removeAttribute("aria-current");
+    });
+  };
+  const go = (index) => {
+    const nextIndex = (index + slides.length) % slides.length;
+    track.scrollTo({ left: nextIndex * track.clientWidth, behavior: reducedMotion ? "auto" : "smooth" });
+    sync(nextIndex);
+  };
+  prev?.addEventListener("click", () => go(indexNow() - 1));
+  next?.addEventListener("click", () => go(indexNow() + 1));
+  dots.forEach((dot, i) => dot.addEventListener("click", () => go(i)));
+  track.addEventListener("scroll", () => sync(), { passive: true });
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      go(indexNow() + 1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      go(indexNow() - 1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      go(0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      go(slides.length - 1);
+    }
+  });
+  window.addEventListener("resize", () => {
+    const index = indexNow();
+    track.scrollTo({ left: index * track.clientWidth, behavior: "auto" });
+    sync(index);
+  });
+}
+
+docSheetClose?.addEventListener("click", () => docSheet?.close());
+if (docSheet) bindBackdrop(docSheet);
+docSheet?.addEventListener("close", () => {
+  document.documentElement.classList.remove("doc-open");
+  const opener = docOpener;
+  docOpener = null;
+  opener?.focus();
+});
