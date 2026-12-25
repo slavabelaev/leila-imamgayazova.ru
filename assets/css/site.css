@@ -318,6 +318,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); grid-template-areas: "copy photo" "cta photo"; column-gap: 2.4rem; row-gap: 1.15rem; align-items: center; }
   .hero-copy { align-self: end; }
   .hero-carousel { align-self: center; }
+  .hero-slide img { aspect-ratio: 1 / 1; }
   .icon-btn { flex-basis: 48px; width: 48px; height: 48px; min-width: 48px; min-height: 48px; }
   .section { padding: 4rem 0; }
   .slider-nav { display: flex; justify-content: flex-end; gap: 0.4rem; margin-bottom: 0.35rem; }

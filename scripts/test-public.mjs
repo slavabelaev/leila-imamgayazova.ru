@@ -74,17 +74,20 @@ const bookFiles = (await readdir(new URL("assets/img/books/", root))).filter((na
 ok(bookFiles.length === 12, "twelve local book covers");
 ok(index.includes("data-carousel"), "hero carousel");
 ok(index.includes("carousel-1.jpg") && index.includes("carousel-5.jpg"), "carousel images");
-ok(index.includes("carousel-1-480.webp 480w") && index.includes("carousel-5.webp 960w") && index.includes('sizes="(min-width: 900px) 960px, calc(100vw - 2rem)"'), "carousel responsive srcset");
+ok(index.includes("carousel-1-480.webp 480w") && index.includes("carousel-5.webp 960w") && index.includes('sizes="calc(100vw - 2rem)"'), "carousel mobile responsive srcset");
+ok(index.includes('media="(min-width: 900px)"') && index.includes("carousel-1-square.webp 960w") && index.includes("carousel-5-square-480.jpg 480w") && index.includes('sizes="960px"'), "carousel desktop square srcset");
+ok(css.includes(".hero-slide img { aspect-ratio: 1 / 1; }"), "desktop hero carousel is square");
 ok(index.includes('href="/assets/img/carousel-1-full.jpg"') && index.includes('href="/assets/img/carousel-5-full.jpg"'), "fancybox opens uncropped full-res photos");
 ok(index.includes("Врач-офтальмолог Имамгаязова Лейла Аскатовна") && index.includes("Диагностика на авторефкератометре POTEC") && index.includes("Рабочий кабинет детского офтальмолога") && index.includes("Приём в детской поликлинике Благовещенской ЦРБ"), "updated carousel captions");
 ok(!index.includes("щелевой лампы") && !index.includes("таблицы Сивцева") && !index.includes("кабинет врача-офтальмолога 213"), "old gallery captions removed");
 const galleryFiles = (await readdir(new URL("assets/img/", root))).filter((name) => name.startsWith("carousel-"));
-ok(galleryFiles.length === 25, "five slides with 480, 960 and full-res jpeg/webp assets");
-ok(galleryFiles.every((name) => /^carousel-[1-5](?:-480|-full)?\.(?:jpg|webp)$/.test(name)), "only the five new gallery photos remain");
+ok(galleryFiles.length === 45, "five slides with mobile, desktop square, and full-res jpeg/webp assets");
+ok(galleryFiles.every((name) => /^carousel-[1-5](?:-480|-full|-square|-square-480)?\.(?:jpg|webp)$/.test(name)), "only the five new gallery photos remain");
 for (const slide of data.person.carousel) {
   ok(index.includes(slide.alt), `carousel alt: ${slide.alt}`);
   ok(index.includes(slide.full), `carousel full: ${slide.full}`);
-  for (const rel of [slide.jpeg, slide.webp, slide.full, slide.jpeg.replace(".jpg", "-480.jpg"), slide.webp.replace(".webp", "-480.webp")]) {
+  ok(index.includes(slide.desktopJpeg) && index.includes(slide.desktopWebp), `carousel desktop crop: ${slide.desktopJpeg}`);
+  for (const rel of [slide.jpeg, slide.webp, slide.full, slide.jpeg.replace(".jpg", "-480.jpg"), slide.webp.replace(".webp", "-480.webp"), slide.desktopJpeg, slide.desktopWebp, slide.desktopJpeg.replace(".jpg", "-480.jpg"), slide.desktopWebp.replace(".webp", "-480.webp")]) {
     ok(galleryFiles.includes(rel.split("/").pop()), `gallery file: ${rel}`);
   }
 }

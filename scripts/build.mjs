@@ -101,13 +101,19 @@ function ctaRow() {
     <a class="icon-btn icon-btn-mail" href="${esc(c.emailHref)}" aria-label="Написать на почту">${icons.mail}</a>`;
 }
 
-function picture({ webp, jpeg, webpSrcset, jpegSrcset, sizes, width, height, alt, className, extra = "", position = "" }) {
+function picture({ webp, jpeg, webpSrcset, jpegSrcset, sizes, width, height, alt, className, extra = "", position = "", desktopWebpSrcset = "", desktopJpegSrcset = "", desktopSizes = "" }) {
   const style = position ? ` style="object-position: ${esc(position)}"` : "";
   const webpSet = webpSrcset || webp;
   const jpegSet = jpegSrcset ? ` srcset="${esc(jpegSrcset)}"` : "";
   const sizesAttr = sizes ? ` sizes="${esc(sizes)}"` : "";
+  const desktopSizesAttr = desktopSizes ? ` sizes="${esc(desktopSizes)}"` : sizesAttr;
+  const desktopSources = desktopWebpSrcset && desktopJpegSrcset
+    ? `<source media="(min-width: 900px)" type="image/webp" srcset="${esc(desktopWebpSrcset)}"${desktopSizesAttr}>
+          <source media="(min-width: 900px)" srcset="${esc(desktopJpegSrcset)}"${desktopSizesAttr}>
+          `
+    : "";
   return `<picture>
-          <source type="image/webp" srcset="${esc(webpSet)}"${sizesAttr}>
+          ${desktopSources}<source type="image/webp" srcset="${esc(webpSet)}"${sizesAttr}>
           <img class="${esc(className)}" src="${esc(jpeg)}"${jpegSet}${sizesAttr} width="${width}" height="${height}" alt="${esc(alt)}"${style} ${extra}>
         </picture>`;
 }
@@ -218,13 +224,14 @@ const mediaItems = data.media.items.map((item) => {
       </article>`;
 }).join("");
 
-const carouselSizes = "(min-width: 900px) 960px, calc(100vw - 2rem)";
+const carouselSizes = "calc(100vw - 2rem)";
+const carouselDesktopSizes = "960px";
 const carouselSlides = person.carousel.map((slide, index) => {
   const loading = index === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
   const full = slide.full || slide.jpeg;
   return `<figure class="hero-slide" id="hero-slide-${index + 1}">
             <a class="hero-slide-link" href="${esc(full)}" data-fancybox="gallery" data-caption="${esc(slide.alt)}">
-              ${picture({ ...slide, sizes: carouselSizes, width: 960, height: 720, className: "", extra: loading })}
+              ${picture({ ...slide, sizes: carouselSizes, desktopSizes: carouselDesktopSizes, width: 960, height: 720, className: "", extra: loading })}
             </a>
           </figure>`;
 }).join("");
