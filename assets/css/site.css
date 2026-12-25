@@ -11,14 +11,14 @@
   --cover-h: 168px;
   --ink: #1D2620;
   --muted: #556258;
-  --paper: #FAF9F5;
+  --paper: #F5FAF5;
   --white: #FFFFFF;
   --line: #E0E5DF;
   --brand: #357A38;
   --brand-hover: #2A632D;
   --brand-soft: #48964C;
-  --sage: #EEF6EE;
-  --sage-line: #C5DFC6;
+  --sage: #E7F3E8;
+  --sage-line: #C2DEC4;
   --hover-line: #B6D1B9;
   --gold: #B6893B;
   --gold-tint: #F7F1E3;
@@ -74,7 +74,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .policy-toc p { margin: 0; font-weight: 700; color: var(--brand); }
 .policy-page { padding-top: 1.4rem; }
 
-.nav { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--paper) 96%, transparent); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
+.nav { position: sticky; top: 0; z-index: 10; background: rgba(245, 250, 245, 0.96); border-bottom: 1px solid var(--line); padding-top: env(safe-area-inset-top); }
 .nav-inner { display: flex; align-items: center; align-content: flex-start; gap: 0 0.6rem; flex-wrap: wrap; }
 .brand { color: var(--brand); text-decoration: none; font-weight: 700; height: 3.5rem; min-height: 3.5rem; display: inline-flex; flex-direction: row; align-items: center; gap: 0.55rem; min-width: 0; }
 .brand-mark { width: 34px; height: 34px; flex: none; display: block; }
