@@ -365,14 +365,6 @@ const indexHtml = `<!doctype html>
         <p class="lede">${esc(data.library.lede)}</p>
       </div>
       <div class="slider library-slider" data-slider>
-        <div class="slider-nav">
-          <button type="button" data-prev aria-label="Прокрутить назад">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg>
-          </button>
-          <button type="button" data-next aria-label="Прокрутить вперёд">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
-          </button>
-        </div>
         <div class="slider-track cover-reel" tabindex="0" role="region" aria-label="Библиотека">${books}</div>
       </div>
     </section>

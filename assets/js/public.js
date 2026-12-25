@@ -21,8 +21,6 @@ document.querySelectorAll("[data-slider]").forEach((root) => {
   if (!track) return;
   const behavior = reducedMotionGlobal ? "auto" : "smooth";
   const step = (direction) => track.scrollBy({ left: direction * Math.round(track.clientWidth * 0.8), behavior });
-  root.querySelector("[data-prev]")?.addEventListener("click", () => step(-1));
-  root.querySelector("[data-next]")?.addEventListener("click", () => step(1));
   track.addEventListener("keydown", (event) => {
     if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
     if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
