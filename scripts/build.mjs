@@ -245,7 +245,7 @@ const indexHtml = `<!doctype html>
   <title>${esc(site.title)}</title>
   <meta name="description" content="${esc(site.description)}">
   <link rel="canonical" href="${esc(site.url)}/">
-  <meta name="theme-color" content="#1B5B4A">
+  <meta name="theme-color" content="#2B6E3A">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="${esc(site.title)}">
@@ -319,6 +319,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="about">
       <div class="wrap about-wrap">
         <h2>${esc(data.about.title)}</h2>
+        <p class="lede">${esc(data.about.lede)}</p>
         <p class="about-lead">${aboutLead}</p>
         <h3>${esc(data.about.workTitle)}</h3>
         <div class="about-work">${aboutWork}</div>
@@ -328,6 +329,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="visit">
       <div class="wrap visit-wrap">
         <h2>${esc(data.visit.title)}</h2>
+        <p class="lede">${esc(data.visit.lede)}</p>
         <ol class="steps">${visitSteps}</ol>
         <p class="visit-bring"><strong>Что взять с собой.</strong> ${esc(data.visit.bring)}</p>
       </div>
@@ -336,6 +338,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="faq">
       <div class="wrap">
         <h2>${esc(data.faq.title)}</h2>
+        <p class="lede">${esc(data.faq.lede)}</p>
         <div class="folds">${faqFolds}</div>
       </div>
     </section>
@@ -343,6 +346,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="experience">
       <div class="wrap path-wrap">
         <h2>${esc(data.experience.title)}</h2>
+        <p class="lede">${esc(data.experience.lede)}</p>
         <div class="path-cols">${pathColumns}</div>
       </div>
     </section>
@@ -361,14 +365,6 @@ const indexHtml = `<!doctype html>
         <p class="lede">${esc(data.library.lede)}</p>
       </div>
       <div class="slider library-slider" data-slider>
-        <div class="slider-nav">
-          <button type="button" data-prev aria-label="Прокрутить назад">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg>
-          </button>
-          <button type="button" data-next aria-label="Прокрутить вперёд">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
-          </button>
-        </div>
         <div class="slider-track cover-reel" tabindex="0" role="region" aria-label="Библиотека">${books}</div>
       </div>
     </section>
@@ -376,6 +372,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="media">
       <div class="wrap">
         <h2>${esc(data.media.title)}</h2>
+        <p class="lede">${esc(data.media.lede)}</p>
         <div class="media-list">${mediaItems}</div>
       </div>
     </section>
@@ -383,6 +380,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="contacts">
       <div class="wrap">
         <h2>Контакты</h2>
+        <p class="lede">${esc(contacts.lede)}</p>
         <div class="contacts-layout">
           <div class="contact-cards">
             ${contactCard({ href: contacts.phoneHref, kind: "phone", icon: icons.phone, label: "Телефон", value: contacts.phone })}
@@ -403,8 +401,8 @@ const indexHtml = `<!doctype html>
               </button>
             </div>
             <div class="map-meta">
-              <p class="map-title">${esc(contacts.clinicTitle)}</p>
-              <p class="map-address">${esc(contacts.clinicAddress)}</p>
+              <a class="map-title" href="${esc(contacts.clinicSiteHref)}" target="_blank" rel="noopener noreferrer">${esc(contacts.clinicTitle)}</a>
+              <a class="map-address" href="${esc(contacts.mapRouteHref)}" target="_blank" rel="noopener noreferrer">${esc(contacts.clinicAddress)}</a>
             </div>
           </article>
         </div>

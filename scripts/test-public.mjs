@@ -9,6 +9,7 @@ const robots = await readFile(new URL("robots.txt", root), "utf8");
 const sitemap = await readFile(new URL("sitemap.xml", root), "utf8");
 const css = await readFile(new URL("assets/css/site.css", root), "utf8");
 const js = await readFile(new URL("assets/js/public.js", root), "utf8");
+const favicon = await readFile(new URL("favicon.svg", root), "utf8");
 
 const failures = [];
 function ok(cond, message) {
@@ -28,29 +29,48 @@ ok((index.match(/icon-btn-mail/g) || []).length === 2, "email icon in hero and d
 ok(index.includes("contact-icon-mail") && index.includes("Почта"), "email contact card");
 ok((index.match(/class="contact-arrow"/g) || []).length === 4, "arrows on all contact cards");
 ok(index.includes("ул. Комарова, д. 2") && index.includes("Детская поликлиника ГБУЗ РБ «Благовещенская ЦРБ»"), "clinic address under map");
+ok(index.includes('class="map-title" href="https://yandex.ru/maps/org/blagoveshchenskaya_tsentralnaya_rayonnaya_bolnitsa/128595015581/" target="_blank" rel="noopener noreferrer"') && index.includes('class="map-address" href="https://yandex.ru/maps/?rtext=~55.048077%2C55.947274&amp;rtt=auto" target="_blank" rel="noopener noreferrer"') && !index.includes("xn--80abbh2b6a4b") && css.includes(".map-title:hover, .map-title:focus-visible { color: var(--brand-hover); text-decoration: underline; }") && css.includes(".map-address:hover, .map-address:focus-visible { color: var(--brand); text-decoration: underline; }"), "map title and address are external links");
 ok(index.includes('class="map-card"') && index.includes("https://yandex.ru/map-widget/v1/?ll=55.947274%2C55.048077&amp;z=16&amp;pt=55.947274%2C55.048077%2Cpm2gnm") && !index.includes("55.947563") && !index.includes("55.048653") && !index.includes("Открыть в Яндекс Картах") && !index.includes("map-open"), "map widget card without maps button");
 ok(index.includes("data-map-guard") && index.includes('aria-label="Нажмите, чтобы взаимодействовать с картой"') && index.includes("map-tap-icon") && index.includes('aria-label="Закрыть управление"'), "map touch guard");
 ok(index.includes('viewBox="0 0 24 24"') && index.includes('stroke="#fff"') && index.includes('stroke-width="1.8"') && index.includes("M8 13v-8.5a1.5 1.5 0 0 1 3 0v7.5") && index.includes("M5 3l-1 -1") && index.includes('cx="9.5"') && index.includes('cy="4.5"') && !index.includes("M22.2 8.4c0-1.5"), "outline hand-click map icon");
 ok(!index.includes("map-guard-hint") && !index.includes(">Нажмите, чтобы взаимодействовать с картой<"), "no map hint pill");
-ok(css.includes("rgba(14, 30, 25, 0.24)") && css.includes("width: 52px; height: 52px") && css.includes("drop-shadow(0 3px 10px rgba(0,0,0,0.45))") && css.includes("map-tap-press") && css.includes("map-tap-ripple") && css.includes("map-tap-rays") && css.includes("prefers-reduced-motion: reduce") && !css.includes("rgba(14, 30, 25, 0.18)") && !css.includes("rgba(14, 30, 25, 0.46)"), "map scrim and tap animation without icon badge");
+ok(css.includes("rgba(29, 38, 32, 0.24)") && css.includes("width: 52px; height: 52px") && css.includes("drop-shadow(0 3px 10px rgba(0,0,0,0.45))") && css.includes("map-tap-press") && css.includes("map-tap-ripple") && css.includes("map-tap-rays") && css.includes("prefers-reduced-motion: reduce") && !css.includes("rgba(14, 30, 25, 0.24)") && !css.includes("rgba(14, 30, 25, 0.18)") && !css.includes("rgba(14, 30, 25, 0.46)"), "map scrim and tap animation without icon badge");
 ok(css.includes(".map-lock { position: absolute; top: 12px; left: 12px;"), "map lock sits at the top-left");
 ok(!index.includes("contact-icon-map"), "no plain address contact card");
 ok(index.includes('class="services"') && index.includes("Приём детей и подростков") && index.includes("Профилактика и аппаратное лечение") && index.includes("современном оборудовании детской поликлиники"), "care summary cards");
-ok(index.includes('id="visit"') && index.includes("Как проходит приём") && index.includes('class="steps"'), "visit section");
+ok(index.includes('id="visit"') && index.includes("Как проходит приём") && index.includes('class="steps"') && css.includes(".steps li { position: relative;") && css.includes(".steps { grid-template-columns: repeat(3, minmax(0, 1fr));"), "visit section");
 ok(index.includes('id="faq"') && index.includes("С какого возраста нужно проверять зрение ребёнку?") && index.includes("Нужно ли приносить старые выписки и очки?"), "faq section");
+ok([
+  ["care", data.services.title, data.services.lede],
+  ["about", data.about.title, data.about.lede],
+  ["visit", data.visit.title, data.visit.lede],
+  ["faq", data.faq.title, data.faq.lede],
+  ["experience", data.experience.title, data.experience.lede],
+  ["documents", data.documents.title, data.documents.caption],
+  ["library", data.library.title, data.library.lede],
+  ["media", data.media.title, data.media.lede],
+  ["contacts", "Контакты", data.contacts.lede]
+].every(([id, title, lede]) => {
+  const heading = `<h2>${title}</h2>`;
+  const subtitle = `<p class="lede">${lede}</p>`;
+  const section = index.slice(index.indexOf(`id="${id}"`));
+  return section.includes(heading) && section.includes(subtitle) && section.indexOf(heading) < section.indexOf(subtitle);
+}) && (index.match(/<p class="lede">/g) || []).length === 9, "every section heading is followed by a lede");
+ok(css.includes("h2 { font-family: var(--serif); font-weight: 500; font-size: clamp(1.7rem, 3vw, 2.25rem); margin: 0 0 0.7rem; color: var(--brand); }") && css.includes(".lede { margin: 0 0 1.15rem; max-width: 42rem; }") && css.includes(".lede + .folds { margin-top: 0; }"), "section heading and lede spacing stay consistent");
 ok(!index.includes("Направления работы") && !index.includes("Публикации и репортажи"), "no uneven section kickers");
 ok(index.includes('class="wrap about-wrap"') && !index.includes("prose about-wrap"), "about heading uses section typography");
 ok(index.includes(">Настоящее время<") && index.includes('aria-label="Образование и квалификация"') && index.includes('aria-label="Опыт работы"') && index.indexOf("1988–1993") < index.indexOf(">1993<"), "timeline columns and work chronology");
 ok(index.includes("https://bash.news/bst/respublika-live/136775-radii-xabirov-respublika-live-g-blagoveshhensk-den-goroda-2026-g"), "respublika live link");
 ok(css.includes("padding-bottom: calc(5.5rem + env(safe-area-inset-bottom))"), "mobile footer clears dock");
 ok(css.includes(".contacts-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);"), "desktop contacts two-column map layout");
+ok(css.includes(".nav-links a { min-height: 2.35rem; padding: 0.32rem 0.5rem; white-space: nowrap; font-size: 1rem; font-weight: 600; line-height: 1.2; border-radius: 999px; transition: color 0.18s ease, background-color 0.18s ease, transform 0.18s ease; }") && css.includes(".nav-links a:hover, .nav-links a:focus-visible { color: var(--brand); background: var(--sage); }") && css.includes(".nav-links a:active { color: var(--brand-hover); background: var(--sage); transform: translateY(1px); }") && !css.includes("font-size: 0.94rem;"), "desktop nav links are 16px with sage hover, focus, and active states");
 ok(css.includes("grid-template-rows: repeat(4, minmax(4.25rem, 1fr))"), "four contact cards stretch with the map");
 ok(css.includes("pointer-events: none") && js.includes("data-map-guard") && js.includes("setMapActive"), "map guard locks iframe until click");
 ok(index.indexOf("carousel-1-square.jpg") < index.indexOf("carousel-2-square.jpg") && index.indexOf("carousel-2-square.jpg") < index.indexOf("carousel-3-square.jpg") && index.indexOf("carousel-3-square.jpg") < index.indexOf("carousel-4-square.jpg") && index.indexOf("carousel-4-square.jpg") < index.indexOf("carousel-5-square.jpg"), "new portrait photo is first carousel slide");
 ok(css.includes("#documents, #documents .wrap, .doc-track { background: transparent; }"), "documents track uses transparent background");
-ok(css.includes(".doc-track { display: flex; gap: 0.8rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.2rem 1rem 0.2rem; scrollbar-width: none; }") && css.includes(".doc-track::-webkit-scrollbar { display: none; height: 0; }"), "mobile documents scroller is full-bleed without a scrollbar");
+ok(css.includes(".doc-track { display: flex; gap: 0.8rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.55rem 1rem 0.75rem; scrollbar-width: none; }") && css.includes(".doc-track::-webkit-scrollbar { display: none; height: 0; }"), "mobile documents scroller is full-bleed without a scrollbar");
 ok(css.includes(".media-list { display: grid; gap: 0.8rem; align-items: stretch; }") && css.includes(".media-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }") && css.includes(".doc-track { display: flex; gap: 0.8rem;") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }"), "documents card gap matches media cards on mobile and desktop");
-ok(css.includes("cursor: pointer; box-shadow: none; }") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }") && css.includes("min-height: 8.4rem; box-shadow: var(--shadow); }"), "mobile document cards drop clipped shadows and desktop grid restores them");
+ok(css.includes(".services li, .fold, .steps li, .doc-item, .media-card, .contact-card, .map-card, .policy-toc { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }") && css.includes("--hover-line: #B8D0BC;") && css.includes("border-color: var(--hover-line)") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }") && css.includes("min-height: 8.4rem; box-shadow: var(--shadow); }"), "cards share border, radius, shadow, and hover line");
 ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#F48324") && css.includes("#DE610E"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
@@ -95,23 +115,27 @@ for (const slide of data.person.carousel) {
 }
 ok(!index.includes("media-photos"), "no duplicate media gallery");
 ok(!index.includes("hero-photo"), "no single hero photo");
-ok(index.includes('theme-color" content="#1B5B4A"'), "emerald theme color");
+ok(index.includes('theme-color" content="#2B6E3A"'), "muted brand theme color");
+ok(favicon.includes('fill="#2B6E3A"') && favicon.includes('stroke="#EEF5EF"') && favicon.includes('fill="#B6893B"') && !favicon.includes("#038712") && !favicon.includes("#EDF7EE"), "muted brand favicon");
+ok(index.includes('class="brand-mark" src="/favicon.svg"') && privacy.includes('class="brand-mark" src="/favicon.svg"'), "header brand mark uses favicon");
+ok(css.includes("--brand: #2B6E3A;") && css.includes("--brand-hover: #21572D;") && css.includes("--sage: #EEF5EF;") && css.includes("--sage-line: #C7DEC9;") && css.includes("--paper: #FAF9F5;") && css.includes("--ink: #1D2620;") && css.includes("--muted: #556258;") && css.includes("--line: #E0E5DF;") && css.includes("--shadow: 0 10px 28px rgba(43, 110, 58, 0.08);") && css.includes("--gold: #B6893B;") && css.includes("--gold-tint: #F7F1E3;") && css.includes("--gold-line: #E4D3B0;") && css.includes("--hover-line: #B8D0BC;") && css.includes(":focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }") && !css.includes("#038712") && !css.includes("#026E0F") && !css.includes("#4B6300") && !css.includes("#82A402") && !css.includes("#93A900") && !css.includes("#1B5B4A") && !index.includes("#038712") && !index.includes("#1B5B4A") && !index.includes("#4B6300") && !privacy.includes("#038712") && !privacy.includes("#1B5B4A") && !favicon.includes("#038712") && !favicon.includes("#1B5B4A"), "muted brand palette tokens");
+ok(css.includes("h2::after { content: \"\"; display: block; width: 2.4rem; height: 1px; margin-top: 0.55rem; background: var(--gold); }") && css.includes(".timeline::before { content: \"\"; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--gold-line); }") && css.includes(".doc-item-live { background: var(--sage); border-color: var(--sage-line); }") && css.includes(".doc-item-award { background: var(--gold-tint); border-color: var(--gold-line); }") && css.includes('.hero-carousel-dots button[aria-current="true"]::before { background: var(--brand); }'), "gold underlines and timeline, live sage card, gold award card");
 ok(index.includes("doc-item-award") && !index.includes("Отличник здравоохранения</span>"), "award card without redundant badge");
 ok(index.includes("doc-item-live"), "accreditation card");
 ok(index.includes("media-list"), "media list");
 ok(index.includes("contact-icon-phone") && index.includes("contact-icon-max") && index.includes("contact-icon-wa") && index.includes("contact-icon-mail") && !index.includes("contact-icon-tg"), "contact icons");
 ok(index.includes("M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"), "classic phone handset glyph");
-ok(index.includes("M508.211 878.328") && index.includes("M17.472 14.382") && index.includes("icon-tabler") === false && index.includes('viewBox="0 0 22 22"') && index.includes('fill="#FFFFFF"') && css.includes("#3B7BFF") && css.includes("#7B4BFF") && css.includes("#35DC74") && css.includes("#1EB958") && css.includes("#268268") && css.includes("#F48324") && css.includes("#DE610E") && !css.includes("#34ADE5") && !css.includes("#1D93D2") && !index.includes("M16.906 7.224") && !index.includes("M12 3.2c-4.7 0-8.5 3.3-8.5 7.4"), "unified white 22px contact glyphs on brand gradient circles");
+ok(index.includes("M508.211 878.328") && index.includes("M17.472 14.382") && index.includes("icon-tabler") === false && index.includes('viewBox="0 0 22 22"') && index.includes('fill="#FFFFFF"') && css.includes("#3B7BFF") && css.includes("#7B4BFF") && css.includes("#35DC74") && css.includes("#1EB958") && css.includes("#3D8A4E") && css.includes("#2B6E3A") && css.includes("#F48324") && css.includes("#DE610E") && !css.includes("#16A326") && !css.includes("#038712") && !css.includes("#34ADE5") && !css.includes("#1D93D2") && !css.includes("#268268") && !css.includes("#1B5B4A") && !css.includes("#739302") && !index.includes("M16.906 7.224") && !index.includes("M12 3.2c-4.7 0-8.5 3.3-8.5 7.4"), "unified white 22px contact glyphs on brand gradient circles");
 ok(css.includes(".icon-btn svg { width: 22px; height: 22px; display: block; }") && css.includes(".contact-icon svg { width: 22px; height: 22px; display: block; }") && css.includes(".contact-icon { flex: none; width: 44px; height: 44px;") && css.includes("border-radius: 50%; overflow: hidden;"), "contact glyphs stay 22px inside circular buttons");
 ok(privacy.includes("встроена карта Яндекса") && !privacy.includes("Встроенных виджетов, карт и плееров нет"), "privacy discloses embedded map");
 ok(privacy.includes("MAX или WhatsApp") && privacy.includes("Ссылки на MAX, WhatsApp и почту") && !privacy.includes("Telegram"), "privacy lists remaining contact channels");
 ok(!index.includes("meta-warn") && !index.includes("meta-tip") && !css.includes("meta-warn") && !js.includes("meta-warn"), "whatsapp card has no meta warning");
 ok(!index.includes("legal-note"), "no legal-note warning");
 ok(index.includes('id="about"') && index.includes("Обо мне") && index.includes("about-lead") && index.includes("about-work"), "about section");
-ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку, чтобы открыть описание.") && index.includes(data.library.lede), "library section");
+ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку, чтобы открыть описание.") && index.includes(data.library.lede) && !index.includes("slider-nav") && !index.includes("Прокрутить назад") && !index.includes("Прокрутить вперёд") && !css.includes("slider-nav"), "library section without arrow buttons");
 ok(index.includes('class="path-cols"') && index.includes('class="path-col"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
 ok(css.includes(".path-cols { display: grid; gap: 1.6rem; }") && css.includes(".path-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }"), "experience timeline is one column on mobile and two columns on desktop");
-ok(!index.includes("exp-cols") && !index.includes("path-single") && !index.includes("в одной ленте") && !index.includes("Образование, квалификация и опыт работы.") && !index.includes("<h3>Образование и квалификация</h3>") && !index.includes("<h3>Опыт работы</h3>"), "experience section has no secondary headings or tautological lede");
+ok(!index.includes("exp-cols") && !index.includes("path-single") && !index.includes("в одной ленте") && !index.includes("Образование, квалификация и опыт работы.") && !index.includes("<h3>Образование и квалификация</h3>") && !index.includes("<h3>Опыт работы</h3>") && index.includes(`<p class="lede">${data.experience.lede}</p>`), "experience section has a lede and no column subheadings");
 ok(index.includes('class="folds"') && index.includes('details class="fold study"') && index.includes("study-title") && index.includes("fold-icon"), "service accordions");
 ok(index.includes('data-fancybox="gallery"') && index.includes("/assets/vendor/fancybox/fancybox.css"), "fancybox gallery");
 ok(js.includes("Fancybox.bind"), "fancybox init");
