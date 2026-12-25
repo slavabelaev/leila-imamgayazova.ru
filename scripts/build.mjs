@@ -245,7 +245,7 @@ const indexHtml = `<!doctype html>
   <title>${esc(site.title)}</title>
   <meta name="description" content="${esc(site.description)}">
   <link rel="canonical" href="${esc(site.url)}/">
-  <meta name="theme-color" content="#4B6300">
+  <meta name="theme-color" content="#038712">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="${esc(site.title)}">
@@ -319,6 +319,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="about">
       <div class="wrap about-wrap">
         <h2>${esc(data.about.title)}</h2>
+        <p class="lede">${esc(data.about.lede)}</p>
         <p class="about-lead">${aboutLead}</p>
         <h3>${esc(data.about.workTitle)}</h3>
         <div class="about-work">${aboutWork}</div>
@@ -328,6 +329,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="visit">
       <div class="wrap visit-wrap">
         <h2>${esc(data.visit.title)}</h2>
+        <p class="lede">${esc(data.visit.lede)}</p>
         <ol class="steps">${visitSteps}</ol>
         <p class="visit-bring"><strong>Что взять с собой.</strong> ${esc(data.visit.bring)}</p>
       </div>
@@ -336,6 +338,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="faq">
       <div class="wrap">
         <h2>${esc(data.faq.title)}</h2>
+        <p class="lede">${esc(data.faq.lede)}</p>
         <div class="folds">${faqFolds}</div>
       </div>
     </section>
@@ -343,6 +346,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="experience">
       <div class="wrap path-wrap">
         <h2>${esc(data.experience.title)}</h2>
+        <p class="lede">${esc(data.experience.lede)}</p>
         <div class="path-cols">${pathColumns}</div>
       </div>
     </section>
@@ -376,6 +380,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="media">
       <div class="wrap">
         <h2>${esc(data.media.title)}</h2>
+        <p class="lede">${esc(data.media.lede)}</p>
         <div class="media-list">${mediaItems}</div>
       </div>
     </section>
@@ -383,6 +388,7 @@ const indexHtml = `<!doctype html>
     <section class="section" id="contacts">
       <div class="wrap">
         <h2>Контакты</h2>
+        <p class="lede">${esc(contacts.lede)}</p>
         <div class="contacts-layout">
           <div class="contact-cards">
             ${contactCard({ href: contacts.phoneHref, kind: "phone", icon: icons.phone, label: "Телефон", value: contacts.phone })}
