@@ -47,6 +47,8 @@ ok(css.includes(".contacts-layout { grid-template-columns: minmax(0, 0.92fr) min
 ok(css.includes("pointer-events: none") && js.includes("data-map-guard") && js.includes("setMapActive"), "map guard locks iframe until click");
 ok(index.indexOf("carousel-2.jpg") < index.indexOf("carousel-3.jpg") && index.indexOf("carousel-3.jpg") < index.indexOf("carousel-4.jpg") && index.indexOf("carousel-4.jpg") < index.indexOf("carousel-1.jpg"), "slit-lamp photo is first carousel slide");
 ok(css.includes("#documents, #documents .wrap, .doc-track { background: transparent; }"), "documents track uses transparent background");
+ok(css.includes(".doc-track { display: flex; gap: 0.75rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.25rem 1rem 0.75rem; scrollbar-width: none; }") && css.includes(".doc-track::-webkit-scrollbar { display: none; height: 0; }"), "mobile documents scroller is full-bleed without a scrollbar");
+ok(css.includes("cursor: pointer; box-shadow: none; }") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); overflow: visible; margin-inline: 0; padding: 0; }") && css.includes("min-height: 8.4rem; box-shadow: var(--shadow); }"), "mobile document cards drop clipped shadows and desktop grid restores them");
 ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#E66C12"), "contact arrow and mail styles");
 ok(index.includes("Действует"), "accreditation badge");
