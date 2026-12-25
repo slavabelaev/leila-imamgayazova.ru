@@ -21,15 +21,46 @@ const cssV = await hashFile("assets/css/site.css");
 const jsV = await hashFile("assets/js/public.js");
 const fancyCssV = await hashFile("assets/vendor/fancybox/fancybox.css");
 
+let iconSeq = 0;
+function gid(prefix) {
+  iconSeq += 1;
+  return `${prefix}${iconSeq}`;
+}
+
+function iconMax() {
+  const id = gid("maxg");
+  return `<svg viewBox="0 0 1000 1000" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="118" y1="761" x2="1000" y2="500" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#44ccff"/><stop offset=".662" stop-color="#5533ee"/><stop offset="1" stop-color="#9933dd"/></linearGradient></defs><circle cx="500" cy="500" r="500" fill="url(#${id})"/><path fill="#fff" fill-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.785 0 375.947 171.001 375.947 381.604.707 207.346-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574Z"/></svg>`;
+}
+
+function iconTelegram() {
+  const id = gid("tgg");
+  return `<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="120" y1="0" x2="120" y2="240" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#37AEE2"/><stop offset="1" stop-color="#1E96C8"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#${id})"/><path d="M81.229,128.772l14.237,39.406s1.78,3.687,3.686,3.687,30.255-29.492,30.255-29.492l31.525-60.89L81.737,118.6Z" fill="#c8daea"/><path d="M100.106,138.878l-2.733,29.046s-1.144,8.9,7.754,0,17.415-15.763,17.415-15.763" fill="#a9c6d8"/><path d="M81.486,130.178,52.2,120.636s-3.5-1.42-2.373-4.64c.232-.664.7-1.229,2.1-2.2,6.489-4.523,120.106-45.36,120.106-45.36s3.208-1.081,5.1-.362a2.766,2.766,0,0,1,1.885,2.055,9.357,9.357,0,0,1,.254,2.585c-.009.752-.1,1.449-.169,2.542-.692,11.165-21.4,94.493-21.4,94.493s-1.239,4.876-5.678,5.043A8.13,8.13,0,0,1,146.1,172.5c-8.711-7.493-38.819-27.727-45.472-32.177a1.27,1.27,0,0,1-.546-.9c-.093-.469.417-1.05.417-1.05s52.426-46.6,53.821-51.492c.108-.379-.3-.566-.848-.4-3.482,1.281-63.844,39.4-70.506,43.607A3.21,3.21,0,0,1,81.486,130.178Z" fill="#fff"/></svg>`;
+}
+
+function iconWhatsapp() {
+  const id = gid("wag");
+  return `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="24" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#60F67B"/><stop offset=".5" stop-color="#25D366"/><stop offset="1" stop-color="#12B854"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#${id})"/><path fill="#fff" d="M24.05 8.7c-8.05 0-14.58 6.5-14.58 14.52 0 2.56.68 4.96 1.87 7.05L9.4 38.7l8.62-2.26a14.5 14.5 0 0 0 6.03 1.32c8.05 0 14.58-6.5 14.58-14.52S32.1 8.7 24.05 8.7zm0 26.55c-2.2 0-4.26-.6-6.04-1.64l-.43-.26-4.98 1.31 1.33-4.85-.28-.46a12.05 12.05 0 0 1-1.8-6.33c0-6.62 5.4-12 12.05-12s12.05 5.38 12.05 12-5.4 12.23-11.9 12.23z"/><path fill="#fff" d="M30.95 27.85c-.34-.17-2.02-.99-2.33-1.11-.31-.11-.54-.17-.77.17-.23.34-.88 1.11-1.08 1.34-.2.23-.4.25-.74.08-.34-.17-1.44-.53-2.74-1.69-1.01-.9-1.7-2.02-1.9-2.36-.2-.34-.02-.52.15-.69.15-.15.34-.4.51-.6.17-.2.23-.34.34-.57.11-.23.06-.43-.03-.6-.09-.17-.77-1.85-1.05-2.54-.28-.67-.56-.58-.77-.59h-.66c-.23 0-.6.09-.91.43-.31.34-1.2 1.17-1.2 2.86s1.23 3.32 1.4 3.55c.17.23 2.42 3.7 5.86 5.18 2.18.94 3.03 1.02 4.12.86.66-.1 2.02-.83 2.3-1.62.29-.8.29-1.48.2-1.62-.08-.14-.31-.23-.65-.4z"/></svg>`;
+}
+
+function iconPhone() {
+  const id = gid("phg");
+  return `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="24" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#27856B"/><stop offset="1" stop-color="#1B5B4A"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#${id})"/><path fill="#fff" d="M18.1 12.2c.6-.6 1.5-.8 2.3-.4l2.7 1.2c.8.3 1.2 1.1 1.2 1.9l-.3 3.3c0 .7-.4 1.2-1 1.5l-1.6.8a16 16 0 0 0 7.5 7.5l.8-1.6c.3-.6.8-1 1.5-1l3.3-.3c.8 0 1.6.4 1.9 1.2l1.2 2.7c.3.8.2 1.7-.4 2.3l-1.7 1.7c-.7.7-1.6 1-2.5.8A21.6 21.6 0 0 1 13.2 16.4c-.2-.9.1-1.8.8-2.5z"/></svg>`;
+}
+
+function iconMail() {
+  const id = gid("mlg");
+  return `<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><defs><linearGradient id="${id}" x1="24" y1="0" x2="24" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#F5892B"/><stop offset="1" stop-color="#E0620E"/></linearGradient></defs><circle cx="24" cy="24" r="24" fill="url(#${id})"/><rect x="12.2" y="16.1" width="23.6" height="16.2" rx="2.3" fill="#fff"/><path fill="#E0620E" d="M13.4 17.7 24 25.2l10.6-7.5H13.4z"/><path fill="none" stroke="#fff" stroke-width="1.35" stroke-linejoin="round" d="M13.6 30.6 20.4 25l3.6 2.6 3.6-2.6 6.8 5.6"/></svg>`;
+}
+
 const icons = {
-  telegram: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 4.1 3.2 10.7c-1.15.44-1.13 1.08-.2 1.35l4.4 1.37 1.7 5.2c.21.64.1.89.7.89.34 0 .5-.16.7-.36l2.35-2.28 4.45 3.28c.8.44 1.38.21 1.58-.78l2.95-13.8c.3-1.28-.5-1.86-1.63-1.47ZM8.8 13.2l8.4-5.3c.4-.25.78-.11.46.17L9.7 14.9l-.3 3.1-1.4-4.3.8-.5z"/></svg>`,
-  whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.92c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.15-4.9-4.34-.14-.2-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .41-.06.64.49.24.57.81 1.97.88 2.11.07.14.12.33.02.52-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.56.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.2.7-.81.88-1.09.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.46.21.53.32.07.12.07.67-.17 1.35z"/></svg>`,
-  max: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2c-4.7 0-8.5 3.3-8.5 7.4 0 2.3 1.2 4.4 3.2 5.8L6 20.8l3.5-1.8c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.4S16.7 3.2 12 3.2zm-3.3 8.6c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2zm3.3 0c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2zm3.3 0c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2z"/></svg>`,
+  get telegram() { return iconTelegram(); },
+  get whatsapp() { return iconWhatsapp(); },
+  get max() { return iconMax(); },
   doc: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="6" y="3" width="12" height="18" rx="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h6M9 16h4"/></svg>`,
   award: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="8" r="4"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5 8 21l4-2 4 2-1-8.5"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v6c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6z"/></svg>`,
-  phone: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.1 3.4c.45-.45 1.14-.58 1.72-.32l2.05.92c.58.26.94.84.9 1.47l-.2 2.55c-.04.5-.34.94-.8 1.16l-1.2.58a12.4 12.4 0 0 0 5.77 5.77l.58-1.2c.22-.46.66-.76 1.16-.8l2.55-.2c.63-.04 1.21.32 1.47.9l.92 2.05c.26.58.13 1.27-.32 1.72l-1.28 1.28c-.5.5-1.22.72-1.92.58A16.7 16.7 0 0 1 4.14 6.6c-.14-.7.08-1.42.58-1.92L7.1 3.4z"/></svg>`,
-  mail: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5v-11Zm1.6.8 6.4 4.2 6.4-4.2H5.6ZM18.5 18a.5.5 0 0 0 .5-.5V8.7l-6.6 4.3a.8.8 0 0 1-.8 0L5 8.7V17.5c0 .3.2.5.5.5h13Z"/></svg>`,
+  get phone() { return iconPhone(); },
+  get mail() { return iconMail(); },
   arrow: `<svg class="contact-arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>`,
   fold: `<svg class="fold-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>`,
   book: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16V19H4zM12 6.5V19"/></svg>`,
