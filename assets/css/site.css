@@ -240,10 +240,24 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .map-frame { position: relative; min-height: 240px; background: var(--sage); }
 .map-widget { display: block; width: 100%; height: 240px; border: 0; pointer-events: none; }
 .map-frame.is-active .map-widget { pointer-events: auto; }
-.map-guard { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 0.85rem; border: 0; background: transparent; cursor: pointer; }
-.map-guard-hint { max-width: calc(100% - 0.4rem); padding: 0.45rem 0.85rem; border: 1px solid var(--gold-line); border-radius: 999px; background: rgba(255, 255, 255, 0.94); color: var(--brand); font-size: 0.82rem; font-weight: 700; line-height: 1.3; text-align: center; box-shadow: var(--shadow); }
-.map-lock { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 3; min-height: 36px; padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.96); color: var(--brand); font: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer; box-shadow: var(--shadow); }
-.map-lock:hover, .map-lock:focus-visible, .map-guard:focus-visible .map-guard-hint { border-color: var(--brand); }
+.map-guard { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 0.85rem; border: 0; background: rgba(14, 30, 25, 0.18); cursor: pointer; opacity: 1; transition: opacity 0.28s ease; }
+.map-frame.is-active .map-guard { opacity: 0; pointer-events: none; }
+.map-tap { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: rgba(14, 30, 25, 0.46); box-shadow: 0 8px 22px rgba(14, 30, 25, 0.22); backdrop-filter: blur(7px); }
+.map-tap-icon { width: 30px; height: 30px; color: #fff; filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.28)); animation: map-tap-press 1.8s ease-in-out infinite; }
+.map-tap-ripple { position: absolute; top: 11px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border: 1.5px solid rgba(255, 255, 255, 0.88); border-radius: 50%; animation: map-tap-ripple 1.8s ease-out infinite; }
+.map-lock { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 3; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: var(--brand); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); }
+.map-lock svg { width: 18px; height: 18px; display: block; }
+.map-lock:hover, .map-lock:focus-visible, .map-guard:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@keyframes map-tap-press {
+  0%, 100% { transform: translateY(0); }
+  38% { transform: translateY(3px) scale(0.96); }
+  58% { transform: translateY(0); }
+}
+@keyframes map-tap-ripple {
+  0% { transform: scale(0.45); opacity: 0.85; }
+  70% { transform: scale(2.15); opacity: 0; }
+  100% { transform: scale(2.15); opacity: 0; }
+}
 .map-meta { display: grid; gap: 0.45rem; padding: 0.95rem 1rem 1.05rem; }
 .map-title { margin: 0; color: var(--brand); font-weight: 700; }
 .map-address { margin: 0; color: var(--muted); }
@@ -335,5 +349,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero-carousel-track, .slider-track { scroll-behavior: auto; }
-  .menu-icon, .fold-icon, .dock { transition: none; }
+  .menu-icon, .fold-icon, .dock, .map-guard { transition: none; }
+  .map-tap-icon, .map-tap-ripple { animation: none; }
 }

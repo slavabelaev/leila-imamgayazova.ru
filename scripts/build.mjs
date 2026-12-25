@@ -351,10 +351,17 @@ const indexHtml = `<!doctype html>
           <article class="map-card">
             <div class="map-frame" data-map-guard>
               <iframe class="map-widget" src="${esc(contacts.mapWidgetSrc)}" title="Карта: ${esc(contacts.clinicTitle)}, ${esc(contacts.clinicAddress)}" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-              <button class="map-guard" type="button" aria-pressed="false">
-                <span class="map-guard-hint">${esc(contacts.mapHint)}</span>
+              <button class="map-guard" type="button" aria-pressed="false" aria-label="${esc(contacts.mapHint)}">
+                <span class="map-tap" aria-hidden="true">
+                  <span class="map-tap-ripple"></span>
+                  <svg class="map-tap-icon" viewBox="0 0 48 48" focusable="false">
+                    <path fill="currentColor" d="M22.2 8.4c0-1.5 1.2-2.7 2.7-2.7s2.7 1.2 2.7 2.7v12.1l1.5-.7c.7-.3 1.5-.2 2.1.3l5.3 4.3c.8.6 1.1 1.7.8 2.6l-2.3 7.3c-.4 1.3-1.6 2.2-3 2.2H20.4c-1.1 0-2.1-.5-2.8-1.4l-5.3-6.7c-.8-1-.7-2.4.2-3.3.9-.8 2.2-.8 3.1 0l3.1 2.8V8.4Z"/>
+                  </svg>
+                </span>
               </button>
-              <button class="map-lock" type="button" hidden>${esc(contacts.mapLockLabel)}</button>
+              <button class="map-lock" type="button" hidden aria-label="${esc(contacts.mapLockLabel)}">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M8 11V8.2A4 4 0 0 1 12 4.2 4 4 0 0 1 16 8.2V11"/><rect fill="none" stroke="currentColor" stroke-width="1.8" x="6.2" y="11" width="11.6" height="8.6" rx="1.8"/></svg>
+              </button>
             </div>
             <div class="map-meta">
               <p class="map-title">${esc(contacts.clinicTitle)}</p>

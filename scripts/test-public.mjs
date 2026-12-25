@@ -29,7 +29,9 @@ ok(index.includes("contact-icon-mail") && index.includes("Почта"), "email c
 ok((index.match(/class="contact-arrow"/g) || []).length === 5, "arrows on all contact cards");
 ok(index.includes("ул. Комарова, д. 2") && index.includes("https://yandex.ru/maps/?ll=55.947563%2C55.048653&amp;z=16&amp;pt=55.947563%2C55.048653%2Cpm2gnm"), "clinic address and maps link");
 ok(index.includes('class="map-card"') && index.includes("https://yandex.ru/map-widget/v1/?ll=55.947563%2C55.048653&amp;z=16&amp;pt=55.947563%2C55.048653%2Cpm2gnm") && index.includes("Открыть в Яндекс Картах"), "map widget card");
-ok(index.includes("data-map-guard") && index.includes("Нажмите, чтобы взаимодействовать с картой") && index.includes("Закрыть управление"), "map touch guard");
+ok(index.includes("data-map-guard") && index.includes('aria-label="Нажмите, чтобы взаимодействовать с картой"') && index.includes("map-tap-icon") && index.includes('aria-label="Закрыть управление"'), "map touch guard");
+ok(!index.includes("map-guard-hint") && !index.includes(">Нажмите, чтобы взаимодействовать с картой<"), "no map hint pill");
+ok(css.includes("rgba(14, 30, 25, 0.18)") && css.includes("map-tap-press") && css.includes("map-tap-ripple") && css.includes("prefers-reduced-motion: reduce"), "map scrim and tap animation");
 ok(!index.includes("contact-icon-map"), "no plain address contact card");
 ok(index.includes('class="services"') && index.includes("Приём детей и подростков") && index.includes("Профилактика и аппаратное лечение") && index.includes("современном оборудовании детской поликлиники"), "care summary cards");
 ok(index.includes('id="visit"') && index.includes("Как проходит приём") && index.includes('class="steps"'), "visit section");

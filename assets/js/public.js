@@ -258,8 +258,8 @@ if (mapFrame) {
   const setMapActive = (active) => {
     mapFrame.classList.toggle("is-active", active);
     if (guard) {
-      guard.hidden = active;
       guard.setAttribute("aria-pressed", String(active));
+      guard.tabIndex = active ? -1 : 0;
     }
     if (lock) lock.hidden = !active;
     if (active) ignoreScrollUntil = Date.now() + 450;
