@@ -245,7 +245,7 @@ const indexHtml = `<!doctype html>
   <title>${esc(site.title)}</title>
   <meta name="description" content="${esc(site.description)}">
   <link rel="canonical" href="${esc(site.url)}/">
-  <meta name="theme-color" content="#038712">
+  <meta name="theme-color" content="#2B6E3A">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="${esc(site.title)}">
@@ -401,8 +401,8 @@ const indexHtml = `<!doctype html>
               </button>
             </div>
             <div class="map-meta">
-              <p class="map-title">${esc(contacts.clinicTitle)}</p>
-              <p class="map-address">${esc(contacts.clinicAddress)}</p>
+              <a class="map-title" href="${esc(contacts.clinicSiteHref)}" target="_blank" rel="noopener noreferrer">${esc(contacts.clinicTitle)}</a>
+              <a class="map-address" href="${esc(contacts.mapRouteHref)}" target="_blank" rel="noopener noreferrer">${esc(contacts.clinicAddress)}</a>
             </div>
           </article>
         </div>
