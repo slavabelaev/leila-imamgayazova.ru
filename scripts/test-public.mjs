@@ -40,7 +40,7 @@ ok(index.includes('id="visit"') && index.includes("Как проходит пр�
 ok(index.includes('id="faq"') && index.includes("С какого возраста нужно проверять зрение ребёнку?") && index.includes("Нужно ли приносить старые выписки и очки?"), "faq section");
 ok(!index.includes("Направления работы") && !index.includes("Публикации и репортажи"), "no uneven section kickers");
 ok(index.includes('class="wrap about-wrap"') && !index.includes("prose about-wrap"), "about heading uses section typography");
-ok(index.includes(">Настоящее время<") && index.includes("Образование и квалификация") && index.includes("Опыт работы") && index.indexOf("1988–1993") < index.indexOf(">1993<"), "timeline columns and work chronology");
+ok(index.includes(">Настоящее время<") && index.includes('aria-label="Образование и квалификация"') && index.includes('aria-label="Опыт работы"') && index.indexOf("1988–1993") < index.indexOf(">1993<"), "timeline columns and work chronology");
 ok(index.includes("https://bash.news/bst/respublika-live/136775-radii-xabirov-respublika-live-g-blagoveshhensk-den-goroda-2026-g"), "respublika live link");
 ok(css.includes("padding-bottom: calc(5.5rem + env(safe-area-inset-bottom))"), "mobile footer clears dock");
 ok(css.includes(".contacts-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);"), "desktop contacts two-column map layout");
@@ -111,7 +111,7 @@ ok(index.includes('id="about"') && index.includes("Обо мне") && index.incl
 ok(index.includes('id="library"') && index.includes("library-slider") && index.includes("Нажмите на обложку, чтобы открыть описание.") && index.includes(data.library.lede), "library section");
 ok(index.includes('class="path-cols"') && index.includes('class="path-col"') && index.includes('class="timeline"') && index.includes("tl-mark") && index.includes("is-now"), "experience timeline");
 ok(css.includes(".path-cols { display: grid; gap: 1.6rem; }") && css.includes(".path-cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; }"), "experience timeline is one column on mobile and two columns on desktop");
-ok(!index.includes("exp-cols") && !index.includes("path-single") && !index.includes("в одной ленте"), "old single-track experience layout removed");
+ok(!index.includes("exp-cols") && !index.includes("path-single") && !index.includes("в одной ленте") && !index.includes("Образование, квалификация и опыт работы.") && !index.includes("<h3>Образование и квалификация</h3>") && !index.includes("<h3>Опыт работы</h3>"), "experience section has no secondary headings or tautological lede");
 ok(index.includes('class="folds"') && index.includes('details class="fold study"') && index.includes("study-title") && index.includes("fold-icon"), "service accordions");
 ok(index.includes('data-fancybox="gallery"') && index.includes("/assets/vendor/fancybox/fancybox.css"), "fancybox gallery");
 ok(js.includes("Fancybox.bind"), "fancybox init");
@@ -127,7 +127,7 @@ for (const item of data.library.items) {
 }
 ok(data.experience.columns.length === 2, "two experience columns");
 for (const column of data.experience.columns) {
-  ok(index.includes(column.title), `timeline column: ${column.title}`);
+  ok(index.includes(`aria-label="${column.title}"`), `timeline column: ${column.title}`);
   for (const item of column.timeline) {
     ok(index.includes(item.year), `timeline year: ${item.year}`);
     if (item.text) ok(index.includes(item.text), `timeline text: ${item.year}`);

@@ -161,7 +161,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .path-wrap { max-width: none; }
 .path-cols { display: grid; gap: 1.6rem; }
 .path-col { min-width: 0; }
-.path-col h3 { margin: 0 0 0.35rem; }
 .timeline { list-style: none; margin: 0.4rem 0 0; padding: 0; position: relative; }
 .timeline::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--gold-line); }
 .tl { display: grid; grid-template-columns: 32px 1fr; gap: 0.75rem; padding: 0 0 1.15rem; position: relative; }

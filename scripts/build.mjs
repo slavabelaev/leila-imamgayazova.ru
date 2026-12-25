@@ -203,8 +203,7 @@ function renderTimeline(items) {
   }).join("");
 }
 
-const pathColumns = data.experience.columns.map((column) => `<div class="path-col">
-          <h3>${esc(column.title)}</h3>
+const pathColumns = data.experience.columns.map((column) => `<div class="path-col"${column.title ? ` aria-label="${esc(column.title)}"` : ""}>
           <ol class="timeline">${renderTimeline(column.timeline)}</ol>
         </div>`).join("");
 
@@ -344,7 +343,6 @@ const indexHtml = `<!doctype html>
     <section class="section" id="experience">
       <div class="wrap path-wrap">
         <h2>${esc(data.experience.title)}</h2>
-        <p class="lede">${esc(data.experience.lede)}</p>
         <div class="path-cols">${pathColumns}</div>
       </div>
     </section>
