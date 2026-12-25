@@ -205,7 +205,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .doc-item-award .doc-icon { background: #fff; color: var(--gold); }
 .doc-item-award .doc-type { color: #8a682c; }
 .doc-badge { display: inline-flex; align-items: center; justify-self: start; width: max-content; min-height: 1.45rem; margin-top: 0.65rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: var(--white); color: var(--brand); font-size: 0.75rem; font-weight: 700; line-height: 1; }
-.doc-item-award .doc-badge { color: #8a682c; }
 
 .sheet-dialog { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; overflow: hidden; color: var(--ink); }
 .sheet-dialog[open] { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
@@ -249,7 +248,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .map-tap-hand { transform-box: fill-box; transform-origin: 50% 85%; animation: map-tap-press 1.8s ease-in-out infinite; }
 .map-tap-rays { transform-box: fill-box; transform-origin: 9.5px 4.5px; animation: map-tap-rays 1.8s ease-in-out infinite; }
 .map-tap-ripple { fill: none; stroke: #fff; stroke-width: 1.4; transform-box: fill-box; transform-origin: center; animation: map-tap-ripple 1.8s ease-out infinite; }
-.map-lock { position: absolute; top: 0.7rem; right: 0.7rem; z-index: 3; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: var(--brand); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); }
+.map-lock { position: absolute; top: 12px; left: 12px; z-index: 3; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0; border: 1px solid rgba(255, 255, 255, 0.7); border-radius: 50%; background: rgba(255, 255, 255, 0.94); color: var(--brand); display: grid; place-items: center; cursor: pointer; box-shadow: var(--shadow); }
 .map-lock svg { width: 18px; height: 18px; display: block; }
 .map-lock:hover, .map-lock:focus-visible, .map-guard:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
 @keyframes map-tap-press {
