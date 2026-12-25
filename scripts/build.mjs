@@ -1,0 +1,391 @@
+import { createHash } from "node:crypto";
+import { readFile, writeFile } from "node:fs/promises";
+
+const root = new URL("..", import.meta.url);
+const data = JSON.parse(await readFile(new URL("data/site.json", root), "utf8"));
+
+function esc(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+}
+
+async function hashFile(rel) {
+  const buf = await readFile(new URL(rel, root));
+  return createHash("sha256").update(buf).digest("hex").slice(0, 10);
+}
+
+const cssV = await hashFile("assets/css/site.css");
+const jsV = await hashFile("assets/js/public.js");
+
+const icons = {
+  telegram: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 4.1 3.2 10.7c-1.15.44-1.13 1.08-.2 1.35l4.4 1.37 1.7 5.2c.21.64.1.89.7.89.34 0 .5-.16.7-.36l2.35-2.28 4.45 3.28c.8.44 1.38.21 1.58-.78l2.95-13.8c.3-1.28-.5-1.86-1.63-1.47ZM8.8 13.2l8.4-5.3c.4-.25.78-.11.46.17L9.7 14.9l-.3 3.1-1.4-4.3.8-.5z"/></svg>`,
+  whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.92c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.15-4.9-4.34-.14-.2-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .41-.06.64.49.24.57.81 1.97.88 2.11.07.14.12.33.02.52-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.56.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.2.7-.81.88-1.09.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.46.21.53.32.07.12.07.67-.17 1.35z"/></svg>`,
+  max: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2c-4.7 0-8.5 3.3-8.5 7.4 0 2.3 1.2 4.4 3.2 5.8L6 20.8l3.5-1.8c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.4S16.7 3.2 12 3.2zm-3.3 8.6c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2zm3.3 0c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2zm3.3 0c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2z"/></svg>`,
+  warn: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2.6 2.4 20.4a1.4 1.4 0 0 0 1.2 2.1h16.8a1.4 1.4 0 0 0 1.2-2.1L12 2.6zM11 9.2h2v5.3h-2V9.2zm0 6.5h2V18h-2v-2.3z"/></svg>`,
+  doc: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="6" y="3" width="12" height="18" rx="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h6M9 16h4"/></svg>`,
+  award: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="8" r="4"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5 8 21l4-2 4 2-1-8.5"/></svg>`,
+  shield: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v6c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6z"/></svg>`
+};
+
+function ctaRow() {
+  const c = data.contacts;
+  return `<a class="btn btn-primary" href="${esc(c.phoneHref)}">${esc(data.cta.primary)}</a>
+    <a class="icon-btn icon-btn-max" href="${esc(c.maxHref)}" rel="noopener noreferrer" aria-label="Написать в MAX">${icons.max}</a>
+    <a class="icon-btn icon-btn-tg" href="${esc(c.telegramHref)}" rel="noopener noreferrer" aria-label="Написать в Telegram">${icons.telegram}</a>
+    <a class="icon-btn icon-btn-wa" href="${esc(c.whatsappHref)}" rel="noopener noreferrer" aria-label="Написать в WhatsApp">${icons.whatsapp}</a>`;
+}
+
+function picture({ webp, jpeg, width, height, alt, className, extra = "" }) {
+  return `<picture>
+          <source type="image/webp" srcset="${esc(webp)}">
+          <img class="${esc(className)}" src="${esc(jpeg)}" width="${width}" height="${height}" alt="${esc(alt)}" ${extra}>
+        </picture>`;
+}
+
+function docIcon(item) {
+  if (item.type === "Награда") return icons.award;
+  if (item.type === "Аккредитация специалиста" || item.type === "Квалификация") return icons.shield;
+  return icons.doc;
+}
+
+function docCard(item) {
+  const live = item.highlight ? " doc-item-live" : "";
+  const year = item.year ? `<span class="doc-year">${esc(item.year)}</span>` : "";
+  const badge = item.badge ? `<span class="doc-badge">${esc(item.badge)}</span>` : "";
+  return `<button class="doc-item${live}" type="button" data-document aria-haspopup="dialog" aria-controls="doc-sheet" data-type="${esc(item.type)}" data-full-title="${esc(item.title)}" data-org="${esc(item.org || "")}" data-city="${esc(item.city || "")}" data-period="${esc(item.period || item.year || "")}" data-hours="${esc(item.hours || "")}" data-description="${esc(item.description || "")}">
+      <span class="doc-icon">${docIcon(item)}</span>
+      <span class="doc-copy">
+        <span class="doc-type">${esc(item.type)}</span>
+        <span class="doc-title">${esc(item.title)}</span>
+        ${year}
+        ${badge}
+      </span>
+    </button>`;
+}
+
+const person = data.person;
+const contacts = data.contacts;
+const site = data.site;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Physician",
+  name: person.fullName,
+  givenName: person.givenName,
+  familyName: person.familyName,
+  additionalName: person.patronymic,
+  jobTitle: person.jobTitle,
+  medicalSpecialty: ["Офтальмология", "Детская офтальмология"],
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: site.city,
+    addressRegion: site.region,
+    addressCountry: "RU"
+  },
+  url: site.url + "/",
+  image: site.url + "/assets/img/og.jpg",
+  telephone: "+79174742032",
+  description: site.description,
+  knowsLanguage: ["ru"]
+};
+
+const navLinks = data.nav.map((item) => `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`).join("");
+
+const services = data.services.items.map((item) => `<li><p>${esc(item)}</p></li>`).join("");
+
+const work = data.experience.work.map((item) => `<li><span>${esc(item.period)}</span><p>${esc(item.text)}</p></li>`).join("");
+const education = data.experience.education.map((item) => `<li><span>${esc(item.period)}</span><p>${esc(item.text)}</p></li>`).join("");
+
+const docs = data.documents.items.map(docCard).join("");
+
+const mediaItems = data.media.items.map((item) => {
+  const title = item.href
+    ? `<h3><a href="${esc(item.href)}" rel="noopener noreferrer">${esc(item.title)}</a></h3>`
+    : `<h3>${esc(item.title)}</h3>`;
+  return `<article class="media-card">
+        <p class="media-meta">${esc(item.kind)} · ${esc(item.source)} · ${esc(item.date)}</p>
+        ${title}
+        <p>${esc(item.text)}</p>
+      </article>`;
+}).join("");
+
+const mediaPhotos = data.media.photos.map((photo) => `<figure>
+        ${picture({ ...photo, className: "", extra: 'loading="lazy" decoding="async"' })}
+        <figcaption>${esc(photo.caption)}</figcaption>
+      </figure>`).join("");
+
+const indexHtml = `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <title>${esc(site.title)}</title>
+  <meta name="description" content="${esc(site.description)}">
+  <link rel="canonical" href="${esc(site.url)}/">
+  <meta name="theme-color" content="#0b3a5b">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="${esc(site.title)}">
+  <meta property="og:description" content="${esc(site.description)}">
+  <meta property="og:url" content="${esc(site.url)}/">
+  <meta property="og:image" content="${esc(site.url)}/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/site.css?v=${cssV}">
+  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#hero"><img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34"><span class="brand-text"><span class="brand-role">${esc(person.brandOverline)}</span><span class="brand-name">${esc(person.shortName)}</span></span></a>
+      <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="site-nav" aria-label="Открыть меню">
+        <span class="menu-icons">
+          <svg class="menu-icon menu-burger" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="menu-icon menu-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </span>
+      </button>
+      <ul class="nav-links" id="site-nav">
+        ${navLinks}
+      </ul>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">${esc(person.eyebrow)}</p>
+          <h1>${esc(person.familyName)}<br>${esc(person.givenName)} ${esc(person.patronymic)}</h1>
+          <p class="headline">${esc(person.role)}</p>
+          <p class="practice">${esc(person.subtitle)}</p>
+        </div>
+        <picture>
+          <source type="image/webp" srcset="${esc(person.photoHeroSmall)} 720w, ${esc(person.photoHero)} 1100w" sizes="(max-width: 899px) 112px, 380px">
+          <img class="hero-photo" src="${esc(person.photoHeroSmallJpeg)}" srcset="${esc(person.photoHeroSmallJpeg)} 720w, ${esc(person.photoHeroJpeg)} 1100w" sizes="(max-width: 899px) 112px, 380px" width="${person.photoSmallWidth}" height="${person.photoSmallHeight}" alt="${esc(person.photoAlt)}" fetchpriority="high" decoding="async">
+        </picture>
+        <div class="hero-actions cta-row">
+          ${ctaRow()}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="care">
+      <div class="wrap">
+        <p class="kicker">${esc(data.services.kicker)}</p>
+        <h2>${esc(data.services.title)}</h2>
+        <ul class="services">${services}</ul>
+        <p class="legal-note">${esc(data.services.note)}</p>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <h2>${esc(data.experience.title)}</h2>
+        <div class="exp-cols">
+          <div class="exp-col">
+            <h3>${esc(data.experience.workTitle)}</h3>
+            <ul class="plain">${work}</ul>
+          </div>
+          <div class="exp-col">
+            <h3>${esc(data.experience.educationTitle)}</h3>
+            <ul class="plain">${education}</ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="documents">
+      <div class="wrap">
+        <h2>${esc(data.documents.title)}</h2>
+        <div class="doc-track" tabindex="0" role="region" aria-label="Документы и награды">${docs}</div>
+        <p class="doc-caption">${esc(data.documents.caption)}</p>
+      </div>
+    </section>
+
+    <section class="section" id="media">
+      <div class="wrap">
+        <p class="kicker">${esc(data.media.kicker)}</p>
+        <h2>${esc(data.media.title)}</h2>
+        <div class="media-list">${mediaItems}</div>
+        <div class="media-photos">${mediaPhotos}</div>
+      </div>
+    </section>
+
+    <section class="section" id="contacts">
+      <div class="wrap">
+        <h2>Контакты</h2>
+        <div class="contact-cards">
+          <a class="contact-card" href="${esc(contacts.phoneHref)}"><span>Телефон</span><strong>${esc(contacts.phone)}</strong></a>
+          <a class="contact-card" href="${esc(contacts.maxHref)}" rel="noopener noreferrer"><span>MAX</span><strong>${esc(contacts.phone)}</strong></a>
+          <a class="contact-card" href="${esc(contacts.telegramHref)}" rel="noopener noreferrer"><span>Telegram</span><strong>${esc(contacts.phone)}</strong></a>
+          <div class="contact-card contact-card-wa">
+            <a href="${esc(contacts.whatsappHref)}" rel="noopener noreferrer"><span>WhatsApp</span><strong>${esc(contacts.phone)}</strong></a>
+            <span class="meta-warn-wrap">
+              <button type="button" class="meta-warn" data-meta-warn aria-label="Предупреждение о Meta" aria-describedby="meta-note" aria-expanded="false">${icons.warn}</button>
+              <p class="meta-tip" id="meta-note" role="tooltip" hidden>${esc(contacts.whatsappLegal)}</p>
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-line">${esc(data.footer.copy)}</p>
+      <p class="footer-line"><a href="${esc(data.footer.privacyHref)}">${esc(data.footer.privacyLabel)}</a></p>
+    </div>
+  </footer>
+  <nav class="dock cta-row" aria-label="Быстрые действия">
+    ${ctaRow()}
+  </nav>
+  <dialog class="sheet-dialog doc-sheet" id="doc-sheet" aria-modal="true" aria-labelledby="doc-sheet-title">
+    <div class="sheet-panel">
+      <div class="sheet-body">
+        <p class="doc-sheet-type" id="doc-sheet-type"></p>
+        <h3 id="doc-sheet-title" tabindex="-1"></h3>
+        <dl class="doc-sheet-facts">
+          <div><dt>Организация</dt><dd id="doc-sheet-org"></dd></div>
+          <div><dt>Город</dt><dd id="doc-sheet-city"></dd></div>
+          <div><dt>Срок</dt><dd id="doc-sheet-period"></dd></div>
+          <div><dt>Объём</dt><dd id="doc-sheet-hours"></dd></div>
+        </dl>
+        <p class="doc-sheet-text" id="doc-sheet-text"></p>
+      </div>
+      <div class="sheet-foot"><button class="btn btn-ghost sheet-close" type="button" id="doc-sheet-close">Закрыть</button></div>
+    </div>
+  </dialog>
+  <script type="module" src="/assets/js/public.js?v=${jsV}"></script>
+</body>
+</html>
+`;
+
+const privacy = data.privacy;
+const privacyHtml = `<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${esc(privacy.title)}</title>
+  <meta name="description" content="${esc(privacy.description)}">
+  <link rel="canonical" href="${esc(site.url)}/privacy.html">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch.png" sizes="180x180">
+  <link rel="stylesheet" href="/assets/css/site.css?v=${cssV}">
+</head>
+<body>
+  <a class="skip" href="#privacy">К содержанию</a>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/"><img class="brand-mark" src="/favicon.svg" alt="" width="34" height="34"><span class="brand-text"><span class="brand-role">${esc(person.brandOverline)}</span><span class="brand-name">${esc(person.shortName)}</span></span></a>
+      <ul class="nav-links nav-links-always"><li><a href="/#contacts">Контакты</a></li><li><a href="/privacy.html">Персональные данные</a></li></ul>
+    </div>
+  </header>
+  <main class="section policy-page" id="privacy">
+    <div class="wrap prose">
+      <p class="kicker">152-ФЗ</p>
+      <h1>Политика обработки персональных данных</h1>
+      <p class="policy-date">Редакция от ${esc(privacy.updated)}</p>
+      <nav class="policy-toc" aria-label="Содержание">
+        <p>Содержание</p>
+        <ol>
+          <li><a href="#s1">Общие положения</a></li>
+          <li><a href="#s2">Какие данные обрабатываются</a></li>
+          <li><a href="#s3">Цели обработки</a></li>
+          <li><a href="#s4">Правовые основания</a></li>
+          <li><a href="#s5">Способы обработки</a></li>
+          <li><a href="#s6">Привлечённые сервисы</a></li>
+          <li><a href="#s7">Сроки хранения</a></li>
+          <li><a href="#s8">Права субъекта</a></li>
+          <li><a href="#s9">Меры защиты</a></li>
+          <li><a href="#s10">Изменение политики</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="s1">1. Общие положения</h2>
+      <p>Настоящая политика определяет, как обрабатываются персональные данные на сайте <a href="${esc(site.url)}/">${esc(site.url)}</a>. Политика опубликована по статье 18.1 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
+      <p>Оператор: ${esc(person.fullName)}, физическое лицо, г. ${esc(site.city)}, ${esc(site.region)}. По вопросам персональных данных можно позвонить по телефону <a href="${esc(contacts.phoneHref)}">${esc(contacts.phone)}</a>.</p>
+      <p>Политика относится только к этому сайту: к его страницам и файлам. Слова «персональные данные», «обработка», «оператор» и «субъект» используются в значениях 152-ФЗ.</p>
+
+      <h2 id="s2">2. Какие данные обрабатываются</h2>
+      <p>На сайте нет форм. Сайт не просит имя, телефон, адрес электронной почты, сведения о здоровье и иные персональные данные и ничего из этого не сохраняет.</p>
+      <p>Сайт не собирает персональные данные посетителей. Человек сам звонит или пишет в MAX, Telegram или WhatsApp. Такое обращение обрабатывается в выбранном сервисе связи, а не формой сайта.</p>
+      <p>Сайт не запрашивает специальные категории персональных данных (статья 10 152-ФЗ). При неотложном состоянии звоните 103 или 112.</p>
+
+      <h2 id="s3">3. Цели обработки</h2>
+      <p>Сайт нужен, чтобы человек мог узнать о враче и выбрать способ связи. Формы на сайте нет, поэтому сайт не использует персональные данные для записи, рассылок или рекламы.</p>
+      <p>Если человек сам звонит или пишет, цель обращения — ответить и согласовать приём. Это происходит вне сайта.</p>
+
+      <h2 id="s4">4. Правовые основания</h2>
+      <p>Отметка о согласии на сайте не собирается: форм нет, персональные данные через сайт не передаются. Если человек сам звонит или пишет, основание такого обращения — его собственное действие.</p>
+
+      <h2 id="s5">5. Способы обработки</h2>
+      <p>Сайт не ведёт базу обращений. Распространение персональных данных через сайт не производится. Маркетинговой обработки нет.</p>
+
+      <h2 id="s6">6. Привлечённые сервисы</h2>
+      <p>Сайт размещён на GitHub Pages. При открытии страницы хостинг может записывать IP-адрес и сведения о браузере в технические журналы. Серверы GitHub Pages находятся за пределами Российской Федерации. Это техническая особенность хостинга, а не сбор данных формой сайта.</p>
+      <p>Шрифты Manrope и Cormorant Garamond загружаются с этого же сайта. Google Fonts и других внешних шрифтовых сервисов нет. Счётчиков аналитики нет: нет Яндекс Метрики, Google Analytics и иных систем веб-аналитики. Сайт не ставит cookie для аналитики и рекламы. Встроенных виджетов, карт и плееров нет.</p>
+      <p>Ссылки на MAX, Telegram и WhatsApp открывают эти сервисы только если человек сам переходит по ссылке. WhatsApp принадлежит компании Meta, признанной экстремистской организацией и запрещённой в РФ.</p>
+
+      <h2 id="s7">7. Сроки хранения</h2>
+      <p>Сайт не хранит персональные данные посетителей. Технические журналы хостинга хранятся по правилам GitHub Pages.</p>
+      <p>Если человек сам обратился по телефону или в мессенджере, сведения хранятся, пока нужна цель обращения, и не дольше одного года с даты последнего контакта по этому обращению, если нет другого законного основания.</p>
+
+      <h2 id="s8">8. Права субъекта</h2>
+      <p>По статьям 14–17 и 21 152-ФЗ человек вправе запросить доступ к своим данным, их уточнение, блокирование или удаление, отозвать согласие и обжаловать действия оператора в Роскомнадзор или в суд.</p>
+      <p>Запрос можно направить по телефону <a href="${esc(contacts.phoneHref)}">${esc(contacts.phone)}</a>. Срок ответа — 10 рабочих дней (статья 14 часть 7 и статья 20 152-ФЗ).</p>
+
+      <h2 id="s9">9. Меры защиты</h2>
+      <ul>
+        <li>сайт открывается по HTTPS;</li>
+        <li>форм на сайте нет, отдельной базы обращений на сайте нет;</li>
+        <li>сайт не собирает персональные данные посетителей.</li>
+      </ul>
+
+      <h2 id="s10">10. Изменение политики</h2>
+      <p>Новая редакция публикуется на этой странице и действует с даты, указанной в начале. Редакция от ${esc(privacy.updated)}.</p>
+      <p><a href="/">На главную</a></p>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>${esc(data.footer.copy)}</p>
+      <p><a href="/#contacts">Контакты</a> · <a href="/privacy.html">Персональные данные</a></p>
+    </div>
+  </footer>
+</body>
+</html>
+`;
+
+const robots = `User-agent: *
+Allow: /
+
+Sitemap: ${site.url}/sitemap.xml
+`;
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${site.url}/</loc>
+    <lastmod>${site.updated}</lastmod>
+  </url>
+  <url>
+    <loc>${site.url}/privacy.html</loc>
+    <lastmod>${site.updated}</lastmod>
+  </url>
+</urlset>
+`;
+
+await writeFile(new URL("index.html", root), indexHtml);
+await writeFile(new URL("privacy.html", root), privacyHtml);
+await writeFile(new URL("robots.txt", root), robots);
+await writeFile(new URL("sitemap.xml", root), sitemap);
+console.log("built index.html, privacy.html, robots.txt, sitemap.xml");
