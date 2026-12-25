@@ -114,7 +114,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .cta-row > .btn-primary { flex: 1 1 auto; min-width: 0; padding-inline: 0.75rem; white-space: nowrap; }
 .icon-btn { flex: 0 0 44px; width: 44px; height: 44px; min-width: 44px; min-height: 44px; padding: 0; border-radius: 50%; overflow: hidden; display: inline-grid; place-items: center; color: #fff; text-decoration: none; }
 .icon-btn svg { width: 22px; height: 22px; display: block; }
-.icon-btn-tg { background: linear-gradient(#34ADE5, #1D93D2); }
 .icon-btn-wa { background: linear-gradient(#35DC74, #1EB958); }
 .icon-btn-max { background: linear-gradient(#3B7BFF, #7B4BFF); }
 .icon-btn-mail { background: linear-gradient(#F48324, #DE610E); }
@@ -271,7 +270,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 .contact-icon svg { width: 22px; height: 22px; display: block; }
 .contact-icon-phone { background: linear-gradient(#268268, #1B5B4A); }
 .contact-icon-max { background: linear-gradient(#3B7BFF, #7B4BFF); }
-.contact-icon-tg { background: linear-gradient(#34ADE5, #1D93D2); }
 .contact-icon-wa { background: linear-gradient(#35DC74, #1EB958); }
 .contact-icon-mail { background: linear-gradient(#F48324, #DE610E); }
 .contact-icon-map { background: #1B5B4A; }
@@ -328,7 +326,7 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
   .media-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }
   .services { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }
   .contacts-layout { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 1rem; align-items: stretch; }
-  .contact-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(5, minmax(4.25rem, 1fr)); height: 100%; }
+  .contact-cards { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, minmax(4.25rem, 1fr)); height: 100%; }
   .contact-card { height: 100%; }
   .map-card { height: 100%; }
   .map-frame { flex: 1 1 auto; min-height: 280px; }
