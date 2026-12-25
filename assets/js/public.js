@@ -1,3 +1,5 @@
+import { Fancybox } from "../vendor/fancybox/fancybox.esm.js";
+
 const nav = document.querySelector(".nav");
 const menuButton = document.querySelector("[data-menu]");
 function setMenu(open) {
@@ -12,6 +14,28 @@ menuButton?.addEventListener("click", () => {
 nav?.querySelectorAll("a").forEach((link) => {
   link.addEventListener("click", () => setMenu(false));
 });
+
+const reducedMotionGlobal = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+document.querySelectorAll("[data-slider]").forEach((root) => {
+  const track = root.querySelector(".slider-track");
+  if (!track) return;
+  const behavior = reducedMotionGlobal ? "auto" : "smooth";
+  const step = (direction) => track.scrollBy({ left: direction * Math.round(track.clientWidth * 0.8), behavior });
+  root.querySelector("[data-prev]")?.addEventListener("click", () => step(-1));
+  root.querySelector("[data-next]")?.addEventListener("click", () => step(1));
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") { event.preventDefault(); step(1); }
+    if (event.key === "ArrowLeft") { event.preventDefault(); step(-1); }
+  });
+});
+
+if (window.Fancybox || Fancybox) {
+  Fancybox.bind('[data-fancybox="gallery"]', {
+    Carousel: { infinite: true },
+    Hash: false,
+    Thumbs: false
+  });
+}
 
 const heroActions = document.querySelector("#hero .hero-actions");
 const dock = document.querySelector(".dock");
@@ -127,90 +151,55 @@ document.querySelectorAll("[data-document]").forEach((button) => {
   });
 });
 
-const metaWarn = document.querySelector("[data-meta-warn]");
-const metaNote = document.getElementById("meta-note");
-if (metaWarn && metaNote) {
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-  let hover = false;
-  let focus = false;
-  let pinned = false;
-  let dismissed = false;
-  const placeTip = () => {
-    const btn = metaWarn.getBoundingClientRect();
-    const margin = 8;
-    const gap = 10;
-    metaNote.style.left = "0px";
-    metaNote.style.top = "0px";
-    const width = metaNote.offsetWidth;
-    const height = metaNote.offsetHeight;
-    const side = btn.top - height - gap < margin ? "below" : "above";
-    let left = btn.right - width;
-    left = Math.max(margin, Math.min(left, window.innerWidth - width - margin));
-    const top = side === "above" ? btn.top - height - gap : btn.bottom + gap;
-    const wrap = metaWarn.parentElement.getBoundingClientRect();
-    metaNote.style.left = `${left - wrap.left}px`;
-    metaNote.style.top = `${top - wrap.top}px`;
-    metaNote.dataset.side = side;
-    const arrow = btn.left + btn.width / 2 - left;
-    metaNote.style.setProperty("--arrow", `${Math.max(14, Math.min(arrow, width - 14))}px`);
-  };
-  const syncTip = () => {
-    const open = !dismissed && (pinned || hover || focus);
-    metaWarn.setAttribute("aria-expanded", String(open));
-    metaNote.hidden = !open;
-    if (open) placeTip();
-  };
-  if (finePointer) {
-    metaWarn.addEventListener("pointerenter", () => {
-      hover = true;
-      dismissed = false;
-      syncTip();
-    });
-    metaWarn.addEventListener("pointerleave", () => {
-      hover = false;
-      syncTip();
-    });
-    metaWarn.addEventListener("focus", () => {
-      focus = true;
-      dismissed = false;
-      syncTip();
-    });
-    metaWarn.addEventListener("blur", () => {
-      focus = false;
-      dismissed = false;
-      syncTip();
-    });
-  }
-  metaWarn.addEventListener("click", (event) => {
-    event.preventDefault();
-    event.stopPropagation();
-    if (finePointer) return;
-    pinned = !pinned;
-    dismissed = false;
-    syncTip();
-  });
-  document.addEventListener("pointerdown", (event) => {
-    if (metaNote.hidden) return;
-    if (metaWarn.contains(event.target) || metaNote.contains(event.target)) return;
-    pinned = false;
-    hover = false;
-    dismissed = true;
-    syncTip();
-  });
-  document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || metaNote.hidden) return;
-    pinned = false;
-    hover = false;
-    dismissed = true;
-    syncTip();
-  });
-  window.addEventListener("resize", () => {
-    if (!metaNote.hidden) placeTip();
-  });
-  window.addEventListener("scroll", () => {
-    if (!metaNote.hidden) placeTip();
-  }, true);
+const bookDialog = document.getElementById("book-dialog");
+const bookDialogClose = document.getElementById("book-dialog-close");
+let bookOpener = null;
+
+function openBookDialog(button) {
+  if (!bookDialog) return;
+  const img = document.getElementById("book-dialog-img");
+  img.src = button.dataset.image || "";
+  img.alt = button.dataset.title || "";
+  document.getElementById("book-dialog-author").textContent = button.dataset.author || "";
+  document.getElementById("book-dialog-title").textContent = button.dataset.title || "";
+  document.getElementById("book-dialog-edition").textContent = button.dataset.edition || "";
+  document.getElementById("book-dialog-why").textContent = button.dataset.why || "";
+  document.getElementById("book-dialog-publisher").textContent = button.dataset.publisher || "";
+  bookOpener = button;
+  document.documentElement.classList.add("doc-open");
+  if (!bookDialog.open) bookDialog.showModal();
+  document.getElementById("book-dialog-title")?.focus({ preventScroll: true });
 }
+
+document.querySelectorAll(".book").forEach((button) => {
+  let startX = 0;
+  let startY = 0;
+  let dragged = false;
+  button.addEventListener("pointerdown", (event) => {
+    startX = event.clientX;
+    startY = event.clientY;
+    dragged = false;
+  });
+  button.addEventListener("pointermove", (event) => {
+    if (Math.hypot(event.clientX - startX, event.clientY - startY) > 10) dragged = true;
+  });
+  button.addEventListener("click", () => {
+    if (dragged) {
+      dragged = false;
+      return;
+    }
+    openBookDialog(button);
+  });
+});
+
+bookDialogClose?.addEventListener("click", () => bookDialog?.close());
+if (bookDialog) bindBackdrop(bookDialog);
+bookDialog?.addEventListener("close", () => {
+  document.documentElement.classList.remove("doc-open");
+  const opener = bookOpener;
+  bookOpener = null;
+  opener?.focus();
+});
 
 const carousel = document.querySelector("[data-carousel]");
 if (carousel) {

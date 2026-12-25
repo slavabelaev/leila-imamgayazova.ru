@@ -3,7 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "vendor": "node scripts/vendor-fancybox.mjs",
     "build": "node scripts/build.mjs",
     "test": "node scripts/test-public.mjs && node scripts/check-privacy.mjs"
+  },
+  "dependencies": {
+    "@fancyapps/ui": "^5.0.36"
   }
 }

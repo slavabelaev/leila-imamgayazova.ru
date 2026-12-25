@@ -19,17 +19,29 @@ async function hashFile(rel) {
 
 const cssV = await hashFile("assets/css/site.css");
 const jsV = await hashFile("assets/js/public.js");
+const fancyCssV = await hashFile("assets/vendor/fancybox/fancybox.css");
 
 const icons = {
   telegram: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.5 4.1 3.2 10.7c-1.15.44-1.13 1.08-.2 1.35l4.4 1.37 1.7 5.2c.21.64.1.89.7.89.34 0 .5-.16.7-.36l2.35-2.28 4.45 3.28c.8.44 1.38.21 1.58-.78l2.95-13.8c.3-1.28-.5-1.86-1.63-1.47ZM8.8 13.2l8.4-5.3c.4-.25.78-.11.46.17L9.7 14.9l-.3 3.1-1.4-4.3.8-.5z"/></svg>`,
   whatsapp: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12.04 2C6.58 2 2.15 6.4 2.15 11.83c0 1.74.46 3.44 1.34 4.94L2 22l5.39-1.41a10 10 0 0 0 4.65 1.18h.01c5.46 0 9.89-4.4 9.89-9.83C21.94 6.4 17.5 2 12.04 2zm5.76 13.92c-.24.68-1.4 1.3-1.94 1.38-.5.08-1.12.11-1.81-.11-.41-.14-.95-.31-1.64-.61-2.88-1.25-4.76-4.15-4.9-4.34-.14-.2-1.16-1.54-1.16-2.94 0-1.4.73-2.09 1-2.37.26-.28.57-.35.76-.35h.55c.17 0 .41-.06.64.49.24.57.81 1.97.88 2.11.07.14.12.33.02.52-.1.2-.14.32-.28.49-.14.17-.3.38-.42.51-.14.14-.28.29-.12.56.16.28.72 1.19 1.55 1.93 1.06.95 1.96 1.24 2.24 1.38.28.14.44.12.6-.07.17-.2.7-.81.88-1.09.19-.28.37-.23.62-.14.26.09 1.63.77 1.91.91.28.14.46.21.53.32.07.12.07.67-.17 1.35z"/></svg>`,
   max: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3.2c-4.7 0-8.5 3.3-8.5 7.4 0 2.3 1.2 4.4 3.2 5.8L6 20.8l3.5-1.8c.8.2 1.6.3 2.5.3 4.7 0 8.5-3.3 8.5-7.4S16.7 3.2 12 3.2zm-3.3 8.6c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2zm3.3 0c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2zm3.3 0c-.7 0-1.2-.6-1.2-1.2s.5-1.2 1.2-1.2 1.2.6 1.2 1.2-.5 1.2-1.2 1.2z"/></svg>`,
-  warn: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M12 2.6 2.4 20.4a1.4 1.4 0 0 0 1.2 2.1h16.8a1.4 1.4 0 0 0 1.2-2.1L12 2.6zM11 9.2h2v5.3h-2V9.2zm0 6.5h2V18h-2v-2.3z"/></svg>`,
   doc: `<svg viewBox="0 0 24 24" aria-hidden="true"><rect fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" x="6" y="3" width="12" height="18" rx="1.5"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 8h6M9 12h6M9 16h4"/></svg>`,
   award: `<svg viewBox="0 0 24 24" aria-hidden="true"><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="8" r="4"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M9 12.5 8 21l4-2 4 2-1-8.5"/></svg>`,
   shield: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M12 3 19 6v6c0 4.2-2.8 7.2-7 9-4.2-1.8-7-4.8-7-9V6z"/></svg>`,
-  phone: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.1 3.4c.45-.45 1.14-.58 1.72-.32l2.05.92c.58.26.94.84.9 1.47l-.2 2.55c-.04.5-.34.94-.8 1.16l-1.2.58a12.4 12.4 0 0 0 5.77 5.77l.58-1.2c.22-.46.66-.76 1.16-.8l2.55-.2c.63-.04 1.21.32 1.47.9l.92 2.05c.26.58.13 1.27-.32 1.72l-1.28 1.28c-.5.5-1.22.72-1.92.58A16.7 16.7 0 0 1 4.14 6.6c-.14-.7.08-1.42.58-1.92L7.1 3.4z"/></svg>`
+  phone: `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M7.1 3.4c.45-.45 1.14-.58 1.72-.32l2.05.92c.58.26.94.84.9 1.47l-.2 2.55c-.04.5-.34.94-.8 1.16l-1.2.58a12.4 12.4 0 0 0 5.77 5.77l.58-1.2c.22-.46.66-.76 1.16-.8l2.55-.2c.63-.04 1.21.32 1.47.9l.92 2.05c.26.58.13 1.27-.32 1.72l-1.28 1.28c-.5.5-1.22.72-1.92.58A16.7 16.7 0 0 1 4.14 6.6c-.14-.7.08-1.42.58-1.92L7.1 3.4z"/></svg>`,
+  fold: `<svg class="fold-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>`,
+  book: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M4 6.5h16V19H4zM12 6.5V19"/></svg>`,
+  work: `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M3 12h4l2.2-5 3.2 10 2.2-5H21"/></svg>`,
+  eye: `<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" rx="8.5" ry="5.2"/><circle fill="none" stroke="currentColor" stroke-width="1.7" cx="12" cy="12" r="2.2"/></svg>`
 };
+
+function timelineIcon(name) {
+  if (name === "diploma") return icons.doc;
+  if (name === "shield") return icons.shield;
+  if (name === "work") return icons.work;
+  if (name === "eye") return icons.eye;
+  return icons.book;
+}
 
 function contactIcon(kind, icon) {
   return `<span class="contact-icon contact-icon-${kind}" aria-hidden="true">${icon}</span>`;
@@ -103,10 +115,34 @@ const jsonLd = {
 
 const navLinks = data.nav.map((item) => `<li><a href="${esc(item.href)}">${esc(item.label)}</a></li>`).join("");
 
-const services = data.services.items.map((item) => `<li><p>${esc(item)}</p></li>`).join("");
+const folds = data.services.items.map((item) => {
+  const blocks = item.blocks.map((block) => `<p><strong>${esc(block.label)}.</strong> ${esc(block.text)}</p>`).join("\n      ");
+  return `<details class="fold study">
+      <summary><span class="study-copy"><span class="study-title">${esc(item.title)}</span><span class="study-why">${esc(item.why)}</span></span>${icons.fold}</summary>
+      ${blocks}
+    </details>`;
+}).join("");
 
-const work = data.experience.work.map((item) => `<li><span>${esc(item.period)}</span><p>${esc(item.text)}</p></li>`).join("");
-const education = data.experience.education.map((item) => `<li><span>${esc(item.period)}</span><p>${esc(item.text)}</p></li>`).join("");
+const aboutLead = data.about.lead.map((text) => `<span>${esc(text)}</span>`).join("");
+const aboutWork = data.about.work.map((text) => `<p>${esc(text)}</p>`).join("");
+
+const timeline = data.experience.timeline.map((item) => {
+  const body = item.items
+    ? `<ul class="tl-list">${item.items.map((text) => `<li><p class="tl-text">${esc(text)}</p></li>`).join("")}</ul>`
+    : `<p class="tl-text">${esc(item.text)}</p>`;
+  const note = item.note ? `<p class="tl-note">${esc(item.note)}</p>` : "";
+  return `<li class="tl${item.now ? " is-now" : ""}">
+      <span class="tl-mark">${timelineIcon(item.icon)}</span>
+      <div>
+        <p class="tl-year">${esc(item.year)}</p>
+        ${body}${note}
+      </div>
+    </li>`;
+}).join("");
+
+const books = data.library.items.map((item) => `<button class="book" type="button" data-image="${esc(item.cover)}" data-author="${esc(item.author)}" data-title="${esc(item.title)}" data-edition="${esc(item.edition)}" data-why="${esc(item.why)}" data-publisher="${esc(item.publisher)}">
+      <img src="${esc(item.cover)}" alt="${esc(item.author)}. ${esc(item.title)}" width="${item.width}" height="${item.height}" loading="lazy" decoding="async">
+    </button>`).join("");
 
 const docs = data.documents.items.map(docCard).join("");
 
@@ -124,7 +160,9 @@ const mediaItems = data.media.items.map((item) => {
 const carouselSlides = person.carousel.map((slide, index) => {
   const loading = index === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
   return `<figure class="hero-slide" id="hero-slide-${index + 1}">
-            ${picture({ ...slide, width: 1200, height: 900, className: "", extra: loading })}
+            <a class="hero-slide-link" href="${esc(slide.jpeg)}" data-fancybox="gallery" data-caption="${esc(slide.alt)}">
+              ${picture({ ...slide, width: 1200, height: 900, className: "", extra: loading })}
+            </a>
           </figure>`;
 }).join("");
 const carouselDots = person.carousel.map((_, index) => `<button type="button" aria-label="Фото ${index + 1}" aria-controls="hero-slide-${index + 1}"${index === 0 ? ' aria-current="true"' : ""}></button>`).join("");
@@ -152,6 +190,7 @@ const indexHtml = `<!doctype html>
   <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
   <link rel="apple-touch-icon" href="/assets/img/apple-touch.png" sizes="180x180">
   <link rel="stylesheet" href="/assets/css/site.css?v=${cssV}">
+  <link rel="stylesheet" href="/assets/vendor/fancybox/fancybox.css?v=${fancyCssV}">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
@@ -203,24 +242,25 @@ const indexHtml = `<!doctype html>
       <div class="wrap">
         <p class="kicker">${esc(data.services.kicker)}</p>
         <h2>${esc(data.services.title)}</h2>
-        <ul class="services">${services}</ul>
-        <p class="legal-note">${esc(data.services.note)}</p>
+        <p class="lede">${esc(data.services.lede)}</p>
+        <div class="folds">${folds}</div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap prose about-wrap">
+        <h2>${esc(data.about.title)}</h2>
+        <p class="about-lead">${aboutLead}</p>
+        <h3>${esc(data.about.workTitle)}</h3>
+        <div class="about-work">${aboutWork}</div>
       </div>
     </section>
 
     <section class="section" id="experience">
-      <div class="wrap">
+      <div class="wrap path-wrap">
         <h2>${esc(data.experience.title)}</h2>
-        <div class="exp-cols">
-          <div class="exp-col">
-            <h3>${esc(data.experience.workTitle)}</h3>
-            <ul class="plain">${work}</ul>
-          </div>
-          <div class="exp-col">
-            <h3>${esc(data.experience.educationTitle)}</h3>
-            <ul class="plain">${education}</ul>
-          </div>
-        </div>
+        <p class="lede">${esc(data.experience.lede)}</p>
+        <div class="path-single"><ol class="timeline">${timeline}</ol></div>
       </div>
     </section>
 
@@ -229,6 +269,24 @@ const indexHtml = `<!doctype html>
         <h2>${esc(data.documents.title)}</h2>
         <div class="doc-track" tabindex="0" role="region" aria-label="Документы и награды">${docs}</div>
         <p class="doc-caption">${esc(data.documents.caption)}</p>
+      </div>
+    </section>
+
+    <section class="section" id="library">
+      <div class="wrap">
+        <h2>${esc(data.library.title)}</h2>
+        <p class="lede">${esc(data.library.lede)}</p>
+      </div>
+      <div class="slider library-slider" data-slider>
+        <div class="slider-nav">
+          <button type="button" data-prev aria-label="Прокрутить назад">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button type="button" data-next aria-label="Прокрутить вперёд">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="slider-track cover-reel" tabindex="0" role="region" aria-label="Библиотека">${books}</div>
       </div>
     </section>
 
@@ -247,13 +305,7 @@ const indexHtml = `<!doctype html>
           <a class="contact-card" href="${esc(contacts.phoneHref)}">${contactIcon("phone", icons.phone)}${contactCopy("Телефон")}</a>
           <a class="contact-card" href="${esc(contacts.maxHref)}" rel="noopener noreferrer">${contactIcon("max", icons.max)}${contactCopy("MAX")}</a>
           <a class="contact-card" href="${esc(contacts.telegramHref)}" rel="noopener noreferrer">${contactIcon("tg", icons.telegram)}${contactCopy("Telegram")}</a>
-          <div class="contact-card contact-card-wa">
-            <a href="${esc(contacts.whatsappHref)}" rel="noopener noreferrer">${contactIcon("wa", icons.whatsapp)}${contactCopy("WhatsApp")}</a>
-            <span class="meta-warn-wrap">
-              <button type="button" class="meta-warn" data-meta-warn aria-label="Предупреждение о Meta" aria-describedby="meta-note" aria-expanded="false">${icons.warn}</button>
-              <p class="meta-tip" id="meta-note" role="tooltip" hidden>${esc(contacts.whatsappLegal)}</p>
-            </span>
-          </div>
+          <a class="contact-card" href="${esc(contacts.whatsappHref)}" rel="noopener noreferrer">${contactIcon("wa", icons.whatsapp)}${contactCopy("WhatsApp")}</a>
         </div>
       </div>
     </section>
@@ -281,6 +333,19 @@ const indexHtml = `<!doctype html>
         <p class="doc-sheet-text" id="doc-sheet-text"></p>
       </div>
       <div class="sheet-foot"><button class="btn btn-ghost sheet-close" type="button" id="doc-sheet-close">Закрыть</button></div>
+    </div>
+  </dialog>
+  <dialog class="sheet-dialog book-dialog" id="book-dialog" aria-modal="true" aria-labelledby="book-dialog-title">
+    <div class="sheet-panel">
+      <div class="sheet-body">
+        <img id="book-dialog-img" alt="">
+        <p id="book-dialog-author"></p>
+        <h3 id="book-dialog-title" tabindex="-1"></h3>
+        <p id="book-dialog-edition"></p>
+        <p id="book-dialog-why"></p>
+        <p id="book-dialog-publisher"></p>
+      </div>
+      <div class="sheet-foot"><button class="btn btn-ghost sheet-close" type="button" id="book-dialog-close">Закрыть</button></div>
     </div>
   </dialog>
   <script type="module" src="/assets/js/public.js?v=${jsV}"></script>
