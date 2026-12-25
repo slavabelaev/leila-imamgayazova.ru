@@ -245,7 +245,7 @@ const indexHtml = `<!doctype html>
   <title>${esc(site.title)}</title>
   <meta name="description" content="${esc(site.description)}">
   <link rel="canonical" href="${esc(site.url)}/">
-  <meta name="theme-color" content="#2B6E3A">
+  <meta name="theme-color" content="#00A152">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="${esc(site.title)}">
