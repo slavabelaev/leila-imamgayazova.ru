@@ -37,7 +37,7 @@ ok(!index.includes("map-guard-hint") && !index.includes(">Нажмите, что
 ok(css.includes("rgba(29, 38, 32, 0.24)") && css.includes("width: 52px; height: 52px") && css.includes("drop-shadow(0 3px 10px rgba(0,0,0,0.45))") && css.includes("map-tap-press") && css.includes("map-tap-ripple") && css.includes("map-tap-rays") && css.includes("prefers-reduced-motion: reduce") && !css.includes("rgba(14, 30, 25, 0.24)") && !css.includes("rgba(14, 30, 25, 0.18)") && !css.includes("rgba(14, 30, 25, 0.46)"), "map scrim and tap animation without icon badge");
 ok(css.includes(".map-lock { position: absolute; top: 12px; left: 12px;"), "map lock sits at the top-left");
 ok(!index.includes("contact-icon-map"), "no plain address contact card");
-ok(index.includes('class="services"') && index.includes("Приём детей и подростков") && index.includes("Профилактика и аппаратное лечение") && index.includes("современном оборудовании детской поликлиники"), "care summary cards");
+ok(index.includes('class="services"') && index.includes("Приём детей и подростков") && index.includes("Профилактика и наблюдение") && index.includes("современном оборудовании детской поликлиники"), "care summary cards");
 ok(index.includes('id="visit"') && index.includes("Как проходит приём") && index.includes('class="steps"') && css.includes(".steps li { position: relative;") && css.includes(".steps { grid-template-columns: repeat(3, minmax(0, 1fr));"), "visit section");
 ok(index.includes('id="faq"') && index.includes("С какого возраста нужно проверять зрение ребёнку?") && index.includes("Нужно ли приносить старые выписки и очки?"), "faq section");
 ok([
@@ -69,7 +69,7 @@ ok(css.includes("pointer-events: none") && js.includes("data-map-guard") && js.i
 ok(index.indexOf("carousel-1-square.jpg") < index.indexOf("carousel-2-square.jpg") && index.indexOf("carousel-2-square.jpg") < index.indexOf("carousel-3-square.jpg") && index.indexOf("carousel-3-square.jpg") < index.indexOf("carousel-4-square.jpg") && index.indexOf("carousel-4-square.jpg") < index.indexOf("carousel-5-square.jpg"), "new portrait photo is first carousel slide");
 ok(css.includes("#documents, #documents .wrap, .doc-track { background: transparent; }"), "documents track uses transparent background");
 ok(css.includes(".doc-track { display: flex; gap: 0.8rem; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin-inline: -1rem; padding: 0.55rem 1rem 0.75rem; scrollbar-width: none; }") && css.includes(".doc-track::-webkit-scrollbar { display: none; height: 0; }"), "mobile documents scroller is full-bleed without a scrollbar");
-ok(css.includes(".media-list { display: grid; gap: 0.8rem; align-items: stretch; }") && css.includes(".media-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }") && css.includes(".doc-track { display: flex; gap: 0.8rem;") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }"), "documents card gap matches media cards on mobile and desktop");
+ok(css.includes(".media-list { display: grid; gap: 0.8rem; align-items: stretch; }") && css.includes(".media-list { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0.8rem 1rem; }") && css.includes(".doc-track { display: flex; gap: 0.8rem;") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }") && !css.includes(".doc-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }"), "documents card gap matches media cards on mobile and desktop");
 ok(css.includes(".services li, .fold, .steps li, .doc-item, .media-card, .contact-card, .map-card, .policy-toc { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }") && css.includes("--hover-line: #B6D1B9;") && css.includes("border-color: var(--hover-line)") && css.includes(".doc-track { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem 1rem; overflow: visible; margin-inline: 0; padding: 0; }") && css.includes("min-height: 8.4rem; box-shadow: var(--shadow); }"), "cards share border, radius, shadow, and hover line");
 ok(css.includes("white-space: nowrap") && css.includes("clamp(0.82rem, 3.6vw, 1.02rem)"), "narrow contact values stay on one line");
 ok(css.includes(".contact-arrow") && css.includes("translateX(3px)") && css.includes("#F48324") && css.includes("#DE610E"), "contact arrow and mail styles");
@@ -84,8 +84,10 @@ ok(privacy.includes("152-ФЗ"), "privacy 152-FZ");
 ok(privacy.includes("не собирает персональные данные") || privacy.includes("Сайт не собирает персональные данные"), "privacy no collection");
 ok(robots.includes("https://leila-imamgayazova.ru/sitemap.xml"), "robots sitemap");
 ok(sitemap.includes("https://leila-imamgayazova.ru/privacy.html"), "sitemap privacy");
-ok(data.services.items.length === 6, "six services");
-ok(data.documents.items.length === 9, "nine documents");
+ok(data.services.items.length === 5, "five services");
+ok(data.documents.items.length === 8, "eight documents");
+ok(!/аппаратн/i.test(index) && !/аппаратн/i.test(privacy) && !/аппаратн/i.test(JSON.stringify(data)), "no hardware treatment mentions");
+ok(index.includes("диагностическое оборудование для проверки зрения") && index.includes("авторефкератометре POTEC"), "diagnostic equipment mentions stay");
 ok(data.person.carousel.length === 5, "five carousel slides");
 ok(data.library.items.length === 12, "twelve library books");
 const libraryAuthors = data.library.items.map((item) => item.author).join(" | ");

@@ -367,7 +367,6 @@ h3 { font-size: 1.05rem; margin: 0 0 0.35rem; }
 @media (min-width: 1024px) {
   .site-footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; }
   .site-footer .wrap > p { margin: 0; }
-  .doc-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .library-slider { --cover-h: 240px; }
   .about-wrap { max-width: none; }
   .about-wrap > h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); margin: 0 0 0.7rem; }
